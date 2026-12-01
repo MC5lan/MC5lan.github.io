@@ -10,9 +10,23 @@
   --bg:     #F4F2ED;
   --bg-2:   #EAE6DC;
   --ink:    #12110F;
-  --muted:  #7B7567;
+  --muted:  #6F6A5C;  /* 4.8:1 on --bg；旧值 #7B7567 只有 4.1:1，11px 的字扛不住 */
   --line:   #D9D3C4;
   --accent: #B42318;
+
+  /* 撞色色板 —— 六个色块，一个比一个响 */
+  --c1: #E2372A;  /* 朱红 */
+  --c2: #2233E6;  /* 钴蓝 */
+  --c3: #F5C518;  /* 亮黄 */
+  --c4: #E01E84;  /* 品红 */
+  --c5: #0E7C5A;  /* 松绿 */
+  --c6: #6C3BE8;  /* 紫 */
+
+  /* 大面积铺底时用压深版：浅字压到 5.2:1，小字号也扛得住 */
+  --c1-deep: #C4281C;
+
+  --on:     #F6F4EF;  /* 彩色块上的浅色字，不随主题变 */
+  --on-ink: #12110F;  /* 黄色块上的墨字 */
 
   --sans: "Segoe UI Variable Display", ui-sans-serif, system-ui, -apple-system,
           "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -235,10 +249,17 @@ html.is-loading { overflow: hidden; }
 }
 
 .hero-top {
+  position: relative;
   display: flex; justify-content: space-between; gap: 16px;
-  padding-bottom: 14px; margin-bottom: clamp(28px, 6vh, 64px);
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px; margin-bottom: clamp(28px, 6vh, 64px);
   color: var(--muted);
+}
+/* 印刷套准条：五段色带 */
+.hero-top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg,
+    var(--c1) 0 20%, var(--c2) 20% 40%, var(--c3) 40% 60%,
+    var(--c4) 60% 80%, var(--c5) 80% 100%);
 }
 
 .hero-title {
@@ -257,6 +278,16 @@ html.is-loading { overflow: hidden; }
 }
 .line-in { display: block; will-change: transform; }
 
+/* 第二行整条压在钴蓝上，字反白，描边跟着反白 */
+.hero-title .line:nth-child(2) .line-in {
+  display: inline-block;
+  vertical-align: top;
+  background: var(--c2);
+  color: var(--on);
+  padding: .12em .22em .03em;
+  margin-left: -.22em;
+}
+
 .js .line-in { transform: translateY(115%); }
 .is-ready .line-in { animation: rise 1.05s var(--ease) forwards; }
 .is-ready .line:nth-child(2) .line-in { animation-delay: .1s; }
@@ -264,11 +295,12 @@ html.is-loading { overflow: hidden; }
 @keyframes rise { to { transform: translateY(0); } }
 
 .outline {
-  -webkit-text-stroke: 1.5px var(--ink);
-  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-fill-color: transparent;
+  color: inherit;
 }
 @supports not (-webkit-text-stroke: 1px #000) {
-  .outline { color: var(--ink); }
+  .outline { -webkit-text-fill-color: currentColor; }
 }
 
 .hero-lede {
@@ -314,10 +346,8 @@ html.is-loading { overflow: hidden; }
 /* ---------- 09 marquee --------------------------------------------------- */
 .marquee {
   overflow: hidden;
-  border-block: 1px solid var(--line);
-  padding-block: 13px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  background: var(--c3);
+  padding-block: 14px;
 }
 .marquee-track {
   display: flex; width: max-content;
@@ -326,7 +356,7 @@ html.is-loading { overflow: hidden; }
 .marquee-track span {
   font-family: var(--mono); font-size: 11px;
   letter-spacing: .22em; text-transform: uppercase;
-  color: var(--muted); white-space: nowrap;
+  color: var(--on-ink); white-space: nowrap;
 }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
@@ -344,8 +374,16 @@ html.is-loading { overflow: hidden; }
 }
 .sec-idx {
   font-family: var(--mono); font-size: 11px;
-  letter-spacing: .12em; color: var(--muted); padding-top: 7px;
+  letter-spacing: .12em; padding-top: 7px;
+  /* 彩色小字每行往当时的墨色里掺 34%：浅色模式下压深、深色模式下提亮，
+     11px 的字在两种主题里都站得住 4.5:1，不用为两套主题各写一份。
+     掺得再少（旧值 22%）深色模式下钴蓝只有 3.8:1。 */
+  color: color-mix(in srgb, var(--idx, var(--muted)) 66%, var(--ink));
 }
+#work   .sec-idx { --idx: var(--c2); }
+#fail   .sec-idx { --idx: var(--c6); }
+#method .sec-idx { --idx: var(--c1); }
+#contact .sec-idx { --idx: var(--c3); }
 .sec-title {
   font-size: clamp(20px, 2.3vw, 26px);
   font-weight: 600; letter-spacing: -.015em; line-height: 1.2;
@@ -366,23 +404,30 @@ html.is-loading { overflow: hidden; }
   padding: 26px 22px; margin-inline: -22px;
   border-top: 1px solid var(--line);
   transition: color .45s var(--ease);
+  /* 悬停填充与预览卡的字色都用压深版：纯色铺底时品红、朱红对浅字只有 4.0:1，
+     压深 20% 之后同一个色相能到 5.6 以上，描述文字也就不用再压透明度。
+     混黑不混 --ink：深色主题下 --ink 是浅色，混进去会把颜色冲淡。 */
+  --row-fill: color-mix(in srgb, var(--row-color, var(--accent)) 80%, #000);
 }
 .work-row::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: var(--accent);
+  background: var(--row-fill);
   transform: scaleY(0); transform-origin: 50% 100%;
   transition: transform .55s var(--ease);
 }
 .work-row:hover::before,
 .work-row:focus-visible::before { transform: scaleY(1); }
-.work-row:hover { color: var(--bg); }
+.work-row:hover,
+.work-row:focus-visible { color: var(--row-fg, var(--on)); }
 
 .work-idx {
   font-family: var(--mono); font-size: 11px;
-  letter-spacing: .1em; color: var(--muted); padding-top: 9px;
+  letter-spacing: .1em; padding-top: 9px;
+  color: color-mix(in srgb, var(--row-color, var(--muted)) 66%, var(--ink));
   transition: color .45s var(--ease), transform .55s var(--ease);
 }
-.work-row:hover .work-idx { color: var(--bg); opacity: .6; transform: translateX(4px); }
+.work-row:hover .work-idx,
+.work-row:focus-visible .work-idx { color: var(--row-fg, var(--on)); opacity: .9; transform: translateX(4px); }
 
 .work-title {
   display: block;
@@ -390,7 +435,8 @@ html.is-loading { overflow: hidden; }
   font-weight: 600; letter-spacing: -.024em; line-height: 1.2;
   transition: transform .55s var(--ease);
 }
-.work-row:hover .work-title { transform: translateX(6px); }
+.work-row:hover .work-title,
+.work-row:focus-visible .work-title { transform: translateX(6px); }
 
 .work-desc {
   display: block; margin-top: 7px;
@@ -398,7 +444,8 @@ html.is-loading { overflow: hidden; }
   max-width: 40em; line-height: 1.72;
   transition: color .45s var(--ease);
 }
-.work-row:hover .work-desc { color: var(--bg); opacity: .72; }
+.work-row:hover .work-desc,
+.work-row:focus-visible .work-desc { color: var(--row-fg, var(--on)); opacity: .88; }
 
 .work-meta {
   display: flex; gap: 16px;
@@ -407,30 +454,37 @@ html.is-loading { overflow: hidden; }
   padding-top: 11px;
   transition: color .45s var(--ease);
 }
-.work-row:hover .work-meta { color: var(--bg); opacity: .72; }
+.work-row:hover .work-meta,
+.work-row:focus-visible .work-meta { color: var(--row-fg, var(--on)); opacity: .88; }
 
 .work-arrow {
   font-size: 15px; color: var(--muted); padding-top: 8px;
   transition: transform .5s var(--ease), color .45s var(--ease);
 }
-.work-row:hover .work-arrow { color: var(--bg); transform: translate(5px, -5px); }
+.work-row:hover .work-arrow,
+.work-row:focus-visible .work-arrow { color: var(--row-fg, var(--on)); transform: translate(5px, -5px); }
 
 .stamp {
   display: inline-block; margin-left: 12px; vertical-align: middle;
   padding: 2px 8px;
-  border: 1.5px solid var(--accent); border-radius: 1px;
+  border: 1.5px solid currentColor; border-radius: 1px;
   font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--c1) 82%, var(--ink));
   transform: rotate(-6deg) translateY(-2px);
   transition: color .45s var(--ease), border-color .45s var(--ease);
 }
-.work-row:hover .stamp { color: var(--bg); border-color: var(--bg); }
+.work-row:hover .stamp,
+.work-row:focus-visible .stamp { color: var(--row-fg, var(--on)); border-color: currentColor; }
 
-/* 跟随光标的预览卡 */
+/* 跟随光标的预览卡：反相。
+   卡片浮在行上，行一旦被同样的色铺满，同色的卡就等于隐形。
+   所以底色取行的浅色（--row-fg）、字取压深的行色（--row-fill），永远是对比关系。 */
 .peek {
   position: fixed; top: 0; left: 0; z-index: 70;
   padding: 11px 14px;
-  background: var(--ink); color: var(--bg);
+  --row-fill: color-mix(in srgb, var(--row-color, var(--accent)) 80%, #000);
+  background: var(--row-fg, var(--bg));
+  color: var(--row-fill, var(--ink));
   font-family: var(--mono); font-size: 10.5px; line-height: 1.9;
   letter-spacing: .12em;
   white-space: nowrap; pointer-events: none;
@@ -446,11 +500,19 @@ html.is-loading { overflow: hidden; }
   border-block: 1px solid var(--line);
 }
 @media (min-width: 860px) { .principles { grid-template-columns: repeat(3, 1fr); } }
-.principle { background: var(--bg); padding: clamp(24px, 3vw, 40px); }
+.principle {
+  background: var(--bg);
+  padding: clamp(24px, 3vw, 40px);
+  border-top: 5px solid var(--pc, var(--accent));
+}
+.principle:nth-child(1) { --pc: var(--c1); }
+.principle:nth-child(2) { --pc: var(--c2); }
+.principle:nth-child(3) { --pc: var(--c5); }
 .p-idx {
   display: block; margin-bottom: 20px;
   font-family: var(--mono); font-size: 11px;
-  letter-spacing: .18em; color: var(--accent);
+  letter-spacing: .18em;
+  color: color-mix(in srgb, var(--pc, var(--accent)) 66%, var(--ink));
 }
 .principle h3 {
   font-size: 17px; font-weight: 600;
@@ -459,7 +521,17 @@ html.is-loading { overflow: hidden; }
 .principle p { font-size: 14px; color: var(--muted); line-height: 1.78; }
 
 /* ---------- 13 contact --------------------------------------------------- */
-.sec--contact { padding-bottom: clamp(80px, 12vw, 160px); }
+/* ---------- 13 contact：整块反白，红底浅字 -------------------------------- */
+.sec--contact {
+  background: var(--c1-deep);
+  color: var(--on);
+  padding-bottom: clamp(80px, 12vw, 160px);
+}
+.sec--contact .sec-idx { color: var(--on); }
+.sec--contact .sec-head { border-top-color: color-mix(in srgb, var(--on) 38%, transparent); }
+/* 红底上别再压透明度：0.88 的浅字只剩 4.3:1，11px 撑不住；直接给足 */
+.sec--contact .sec-note,
+.sec--contact .contact-lede { color: var(--on); }
 
 .contact-lede {
   max-width: 30em; margin-bottom: clamp(28px, 4vw, 44px);
@@ -484,6 +556,9 @@ html.is-loading { overflow: hidden; }
 .mail:hover { color: var(--bg); }
 .mail:hover::before { transform: scaleY(1); }
 
+.sec--contact .mail::before { background: var(--on); }
+.sec--contact .mail:hover { color: var(--c1-deep); }
+
 .links { display: flex; gap: 32px; flex-wrap: wrap; margin-top: clamp(40px, 6vw, 72px); }
 .links a {
   font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
@@ -492,6 +567,9 @@ html.is-loading { overflow: hidden; }
   display: inline-block;
 }
 .links a:hover { color: var(--accent); border-color: var(--accent); }
+
+.sec--contact .links a { border-bottom-color: color-mix(in srgb, var(--on) 45%, transparent); }
+.sec--contact .links a:hover { color: var(--on); border-color: var(--on); }
 
 /* ---------- 14 footer ---------------------------------------------------- */
 .site-foot { border-top: 1px solid var(--line); padding-block: 26px; }
@@ -541,6 +619,7 @@ html.is-loading { overflow: hidden; }
 }
 
 /* ---------- 17 print ----------------------------------------------------- */
+/* 纸面只有墨：撞色块、悬停填充、描边反白全部还原成黑字白纸 */
 @media print {
   .site-head, .loader, .cursor, .grain, .progress, .side, .marquee, .skip, .scroll-cue { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
@@ -548,4 +627,17 @@ html.is-loading { overflow: hidden; }
   .sec { padding-block: 20pt; break-inside: avoid; }
   .js .reveal, .js .line-in { opacity: 1 !important; transform: none !important; }
   a { text-decoration: underline; }
+
+  /* 彩色块一律退回纸白，别把白字打在白纸上 */
+  .hero-title .line:nth-child(2) .line-in,
+  .sec--contact { background: none !important; color: #000 !important; }
+  .hero-top::after { display: none; }
+  .outline { -webkit-text-stroke: 1px #000; -webkit-text-fill-color: transparent; }
+  .work-row::before, .mail::before, .stamp { display: none; }
+  .sec-idx, .work-idx, .p-idx, .stamp { color: #000 !important; opacity: 1; }
+  .work-desc, .work-meta, .principle p, .sec-note, .contact-lede, .dim,
+  .sec--contact .sec-note, .sec--contact .contact-lede { color: #333 !important; }
+  .sec-head, .sec--contact .sec-head, .work-row, .work { border-color: #000 !important; }
+  .principle { border-top: 3pt solid #000 !important; }
+  .links a { border-bottom-color: #000 !important; }
 }

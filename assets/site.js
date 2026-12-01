@@ -214,6 +214,14 @@
 
       for (const row of rows) {
         const show = () => {
+          /* 把行自己的撞色变量搬到卡片上，配色规则留在 CSS 里，
+             卡片自带反相（浅底 + 压深字色），压在悬停填充上也看得见 */
+          const cs = getComputedStyle(row);
+          for (const prop of ['--row-color', '--row-fg']) {
+            const v = cs.getPropertyValue(prop).trim();
+            if (v) peek.style.setProperty(prop, v);
+            else peek.style.removeProperty(prop);
+          }
           peek.innerHTML = row.dataset.peek;
           peek.classList.add('is-on');
         };

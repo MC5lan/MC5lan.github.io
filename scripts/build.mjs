@@ -36,13 +36,29 @@ const statusOf = (pushed) => (daysSince(pushed) <= ACTIVE_DAYS ? '活跃' : '停
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/* 撞色板，与 style.css 的 --c1..--c6 对齐。
+   projects.json 里没写 bg/fg 的项目按顺序领一个，行与行之间不会撞色。 */
+const PALETTE = [
+  ['#2233E6', '#F6F4EF'], // 钴蓝
+  ['#E01E84', '#F6F4EF'], // 品红
+  ['#E2372A', '#F6F4EF'], // 朱红
+  ['#0E7C5A', '#F6F4EF'], // 松绿
+  ['#F5C518', '#12110F'], // 亮黄 —— 唯一一块用墨字的
+  ['#6C3BE8', '#F6F4EF'], // 紫
+];
+
 function renderRow(p, i) {
   const year = p.year ?? new Date(p.pushed).getFullYear();
   const status = statusOf(p.pushed);
   const peek = `${esc(String(p.lang).toUpperCase())}<br>★ ${esc(p.stars)} · ${esc(year)}<br>${esc(status)}`;
+  const [defBg, defFg] = PALETTE[i % PALETTE.length];
+  const bg = p.bg ?? defBg;
+  const fg = p.fg ?? (p.bg ? '#F6F4EF' : defFg);
+  if (p.bg && !p.fg) console.warn(`  ! ${p.repo}: 只写了 bg，fg 用默认浅色，深底上自检一下对比度`);
 
   return `        <li class="reveal">
           <a class="work-row" href="https://github.com/${OWNER}/${esc(p.repo)}"
+             style="--row-color:${esc(bg)};--row-fg:${esc(fg)}"
              data-peek="${peek}">
             <span class="work-idx">${pad(i + 1)}</span>
             <span class="work-main">
