@@ -15,6 +15,7 @@
      --height   视口高（默认 900）；整页高度自动探测
      --scale    设备像素比（默认 2，视网膜清晰度）
      --theme    light | dark（默认 light，同时作用于 prefers-color-scheme）
+     --lang     zh | en（默认不动，写进 localStorage 后重载）
      --mobile   按移动端渲染（触摸 + 移动 UA）
      --scroll   把选择器命中的元素滚到视口中间（拍悬停/局部状态用）
      --hover    把指针移到选择器命中的元素中心（验证悬停配色）
@@ -50,6 +51,7 @@ const mobile = flag('mobile');
 const scrollTo = arg('scroll');
 const hover = arg('hover');
 const settle = Number(arg('settle', 350));
+const lang = arg('lang');
 const UA = mobile
   ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
   : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
@@ -178,6 +180,16 @@ try {
   const loaded = cdp.once('Page.loadEventFired');
   await cdp.send('Page.navigate', { url });
   await loaded;
+  /* --lang：先把语言写进 localStorage 再重载，拍英文版 */
+  if (lang) {
+    await cdp.send('Runtime.evaluate', {
+      expression: `localStorage.setItem('mc5lan:lang', ${JSON.stringify(lang)})`,
+    });
+    const again = cdp.once('Page.loadEventFired');
+    await cdp.send('Page.reload', { ignoreCache: true });
+    await again;
+  }
+
   /* 字体、图片、视图过渡落定 */
   await cdp.send('Runtime.evaluate', { expression: 'document.fonts.ready', awaitPromise: true });
   await sleep(120);

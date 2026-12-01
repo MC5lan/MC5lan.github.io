@@ -36,51 +36,32 @@ const isActive = (pushed) => daysSince(pushed) <= ACTIVE_DAYS;
 
 const pad = (n) => String(n).padStart(2, '0');
 
-/* 卡片色板，与 style.css 的取色习惯一致。
-   projects.json 里没写 bg/fg 的按顺序领一个，相邻卡片不会撞色。 */
-const PALETTE = [
-  ['#2233E6', '#F6F4EF'], // 钴蓝
-  ['#E01E84', '#F6F4EF'], // 品红
-  ['#E2372A', '#F6F4EF'], // 朱红
-  ['#0E7C5A', '#F6F4EF'], // 松绿
-  ['#F5C518', '#12110F'], // 亮黄 —— 唯一一块用墨字的
-  ['#6C3BE8', '#F6F4EF'], // 紫
-];
-
-function renderCard(p, i) {
+function renderRow(p, i) {
   const year = p.year ?? new Date(p.pushed).getFullYear();
   const failed = p.status === '失败';
-  const status = failed ? '失败' : (isActive(p.pushed) ? '活跃' : '停更');
-  const statusClass = failed ? ' is-fail' : (isActive(p.pushed) ? ' is-live' : '');
+  const stateKey = failed ? 'state.fail' : (isActive(p.pushed) ? 'state.live' : 'state.stopped');
+  const stateZh = failed ? '坟' : (isActive(p.pushed) ? '在跑' : '停了');
+  const stateClass = failed ? ' is-fail' : (isActive(p.pushed) ? ' is-live' : '');
+  const descZh = esc(p.desc);
+  const descEn = esc(p.desc_en ?? p.desc);
 
-  const [defBg, defFg] = PALETTE[i % PALETTE.length];
-  const bg = p.bg ?? defBg;
-  const fg = p.fg ?? (p.bg ? '#F6F4EF' : defFg);
-  if (p.bg && !p.fg) console.warn(`  ! ${p.repo}: 只写了 bg，fg 用默认浅色，深底上自检一下对比度`);
-
-  return `        <article class="card reveal" style="--card-accent:${esc(bg)};--card-on:${esc(fg)}">
-          <a class="card-link" href="https://github.com/${OWNER}/${esc(p.repo)}" rel="noopener">
-            <div class="card-top">
-              <span class="card-swatch" aria-hidden="true">${pad(i + 1)}</span>
-              <span class="card-status${statusClass}">${status}</span>
-            </div>
-            <h3 class="card-title">${esc(p.repo)}${failed ? '<span class="card-badge">失败</span>' : ''}</h3>
-            <p class="card-desc">${esc(p.desc)}</p>
-            <div class="card-foot">
-              <ul class="card-tags">
-                <li>${esc(p.lang)}</li>
-                <li>${esc(p.stars)} 星</li>
-                <li>${esc(year)}</li>
-              </ul>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </div>
+  return `        <li class="index-row">
+          <a href="https://github.com/${OWNER}/${esc(p.repo)}" rel="noopener">
+            <span class="index-no">${pad(i + 1)}</span>
+            <span class="index-main">
+              <span class="index-name">${esc(p.repo)}${failed ? '<span class="index-badge" data-i18n="badge.fail">失败</span>' : ''}</span>
+              <span class="index-note" data-zh="${descZh}" data-en="${descEn}">${descZh}</span>
+            </span>
+            <span class="index-lang">${esc(p.lang)}</span>
+            <span class="index-year">${esc(year)}</span>
+            <span class="index-state${stateClass}" data-i18n="${stateKey}">${stateZh}</span>
+            <span class="index-arrow" aria-hidden="true">↗</span>
           </a>
-        </article>`;
+        </li>`;
 }
 
 function render(data) {
-  const cards = data.projects.map(renderCard).join('\n');
-  return `      <div class="work-grid">\n${cards}\n      </div>`;
+  return `      <ol class="index">\n${data.projects.map(renderRow).join('\n')}\n      </ol>`;
 }
 
 /* ---------- 从 GitHub 同步 ------------------------------------------------ */
@@ -138,4 +119,4 @@ const block = `${START}\n${render(data)}\n      ${END}`;
 const next = html.slice(0, from) + block + html.slice(to + END.length);
 
 writeFileSync(PAGE, next, 'utf8');
-console.log(`已渲染 ${data.projects.length} 张作品卡片 → index.html`);
+console.log(`已渲染 ${data.projects.length} 行项目索引 → index.html`);
