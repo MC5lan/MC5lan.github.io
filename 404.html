@@ -3,41 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var t = localStorage.getItem('mc5lan:theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 <title>404 — MC5lan</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0B0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A09" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
-
 <header class="site-head is-solid">
-  <a class="brand" href="./">MC5lan</a>
-  <nav class="nav" aria-label="主导航">
-    <a href="./#work">工作</a>
-    <a href="./#fail">失败</a>
-    <a href="./#method">方法</a>
-    <a href="./#contact">联系</a>
-  </nav>
+  <div class="shell head-inner">
+    <a class="brand" href="./" aria-label="MC5lan 首页">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MC5lan</span>
+      <span class="brand-tag">Studio</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./#capabilities">能力</a>
+      <a href="./#work">作品</a>
+      <a href="./#method">流程</a>
+      <a href="./#about">关于</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn--ghost btn--sm head-github" href="https://github.com/MC5lan" rel="noopener">GitHub</a>
+      <a class="btn btn--solid btn--sm" href="./#contact">聊聊需求</a>
+    </div>
+  </div>
 </header>
 
-<main class="hero" style="min-height:100svh">
-  <div class="wrap">
-    <p class="mono dim" style="margin-bottom:24px">错误 / 404</p>
-    <h1 class="hero-title" style="margin-bottom:24px">这页纸<br>掉出档案盒了。</h1>
-    <p class="hero-lede" style="margin-bottom:48px">地址可能敲错，也可能这个页面从来没被写出来。</p>
-    <a class="mail" style="font-size:clamp(20px,4vw,40px)" href="./">回首页</a>
+<main class="hero" style="padding-bottom:clamp(64px,9vw,120px)">
+  <div class="shell">
+    <p class="sec-kicker">错误 / 404</p>
+    <h1 class="hero-title" style="font-size:clamp(30px,4.4vw,56px)">这页纸<br>掉出档案盒了。</h1>
+    <p class="hero-lede">地址可能敲错，也可能这个页面从来没被写出来。</p>
+    <div class="hero-cta">
+      <a class="btn btn--solid" href="./">回首页</a>
+      <a class="btn btn--ghost" href="./#work">看看作品</a>
+    </div>
   </div>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-inner">
+  <div class="shell foot-legal">
     <span>© 2026 MC5lan</span>
-    <span>404</span>
+    <span>404 · Not Found</span>
   </div>
 </footer>
 

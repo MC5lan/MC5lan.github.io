@@ -2,7 +2,7 @@
 /**
  * 站点构建器 —— 零依赖，只用 Node 内置模块。
  *
- *   node scripts/build.mjs          用 data/projects.json 重新渲染项目列表
+ *   node scripts/build.mjs          用 data/projects.json 重新渲染作品卡片
  *   node scripts/build.mjs --sync   先去 GitHub 拉一次星数、语言和推送时间，再渲染
  *
  * 渲染结果写回 index.html 里 <!-- projects:start --> 与 <!-- projects:end --> 之间，
@@ -30,14 +30,14 @@ const esc = (s) =>
   ));
 
 const daysSince = (iso) => Math.floor((Date.now() - Date.parse(iso)) / 86_400_000);
-const statusOf = (pushed) => (daysSince(pushed) <= ACTIVE_DAYS ? '活跃' : '停更');
+const isActive = (pushed) => daysSince(pushed) <= ACTIVE_DAYS;
 
 /* ---------- 渲染 ---------------------------------------------------------- */
 
 const pad = (n) => String(n).padStart(2, '0');
 
-/* 撞色板，与 style.css 的 --c1..--c6 对齐。
-   projects.json 里没写 bg/fg 的项目按顺序领一个，行与行之间不会撞色。 */
+/* 卡片色板，与 style.css 的取色习惯一致。
+   projects.json 里没写 bg/fg 的按顺序领一个，相邻卡片不会撞色。 */
 const PALETTE = [
   ['#2233E6', '#F6F4EF'], // 钴蓝
   ['#E01E84', '#F6F4EF'], // 品红
@@ -47,36 +47,43 @@ const PALETTE = [
   ['#6C3BE8', '#F6F4EF'], // 紫
 ];
 
-function renderRow(p, i) {
+function renderCard(p, i) {
   const year = p.year ?? new Date(p.pushed).getFullYear();
-  const status = statusOf(p.pushed);
-  const peek = `${esc(String(p.lang).toUpperCase())}<br>★ ${esc(p.stars)} · ${esc(year)}<br>${esc(status)}`;
+  const failed = p.status === '失败';
+  const status = failed ? '失败' : (isActive(p.pushed) ? '活跃' : '停更');
+  const statusClass = failed ? ' is-fail' : (isActive(p.pushed) ? ' is-live' : '');
+
   const [defBg, defFg] = PALETTE[i % PALETTE.length];
   const bg = p.bg ?? defBg;
   const fg = p.fg ?? (p.bg ? '#F6F4EF' : defFg);
   if (p.bg && !p.fg) console.warn(`  ! ${p.repo}: 只写了 bg，fg 用默认浅色，深底上自检一下对比度`);
 
-  return `        <li class="reveal">
-          <a class="work-row" href="https://github.com/${OWNER}/${esc(p.repo)}"
-             style="--row-color:${esc(bg)};--row-fg:${esc(fg)}"
-             data-peek="${peek}">
-            <span class="work-idx">${pad(i + 1)}</span>
-            <span class="work-main">
-              <span class="work-title">${esc(p.repo)}</span>
-              <span class="work-desc">${esc(p.desc)}</span>
-            </span>
-            <span class="work-meta"><span>${esc(p.lang)}</span><span>${esc(year)}</span></span>
-            <span class="work-arrow" aria-hidden="true">↗</span>
+  return `        <article class="card reveal" style="--card-accent:${esc(bg)};--card-on:${esc(fg)}">
+          <a class="card-link" href="https://github.com/${OWNER}/${esc(p.repo)}" rel="noopener">
+            <div class="card-top">
+              <span class="card-swatch" aria-hidden="true">${pad(i + 1)}</span>
+              <span class="card-status${statusClass}">${status}</span>
+            </div>
+            <h3 class="card-title">${esc(p.repo)}${failed ? '<span class="card-badge">失败</span>' : ''}</h3>
+            <p class="card-desc">${esc(p.desc)}</p>
+            <div class="card-foot">
+              <ul class="card-tags">
+                <li>${esc(p.lang)}</li>
+                <li>${esc(p.stars)} 星</li>
+                <li>${esc(year)}</li>
+              </ul>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
           </a>
-        </li>`;
+        </article>`;
 }
 
 function render(data) {
-  const rows = data.projects.map(renderRow).join('\n\n');
-  return `      <ol class="work">\n\n${rows}\n\n      </ol>`;
+  const cards = data.projects.map(renderCard).join('\n');
+  return `      <div class="work-grid">\n${cards}\n      </div>`;
 }
 
-/* ---------- 从 GitHub 同步 ------------------------------------------------- */
+/* ---------- 从 GitHub 同步 ------------------------------------------------ */
 
 async function sync(data) {
   const token = process.env.GITHUB_TOKEN;
@@ -131,4 +138,4 @@ const block = `${START}\n${render(data)}\n      ${END}`;
 const next = html.slice(0, from) + block + html.slice(to + END.length);
 
 writeFileSync(PAGE, next, 'utf8');
-console.log(`已渲染 ${data.projects.length} 个项目 → index.html`);
+console.log(`已渲染 ${data.projects.length} 张作品卡片 → index.html`);
