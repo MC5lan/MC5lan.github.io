@@ -52,9 +52,11 @@ function renderRow(p, i) {
               <span class="index-name">${esc(p.repo)}${failed ? '<span class="index-badge" data-i18n="badge.fail">失败</span>' : ''}</span>
               <span class="index-note" data-zh="${descZh}" data-en="${descEn}">${descZh}</span>
             </span>
-            <span class="index-lang">${esc(p.lang)}</span>
-            <span class="index-year">${esc(year)}</span>
-            <span class="index-state${stateClass}" data-i18n="${stateKey}">${stateZh}</span>
+            <span class="index-meta">
+              <span class="index-lang">${esc(p.lang)}</span>
+              <span class="index-year">${esc(year)}</span>
+              <span class="index-state${stateClass}" data-i18n="${stateKey}">${stateZh}</span>
+            </span>
             <span class="index-arrow" aria-hidden="true">↗</span>
           </a>
         </li>`;

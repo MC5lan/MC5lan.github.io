@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var t = localStorage.getItem('mc5lan:theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    var l = localStorage.getItem('mc5lan:lang');
+    if (l === 'zh' || l === 'en') document.documentElement.dataset.lang = l;
+  } catch (e) {}
+</script>
+<title data-i18n="paper.pageTitle">构造性坦荡：面向本地编程智能体的信息溯源隔离与完成门禁 — MC5lan</title>
+<meta name="description" data-i18n-attr="content:paper.pageDesc" content="论文：把「完成权」从模型手里拿走——真值分离、完成权外置、形态一致性三条命题，与四项机制、六项指标、四项测试流程。">
+<meta name="theme-color" content="#F5F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A09" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">跳到内容</a>
+
+<header class="site-head" data-head>
+  <div class="shell head-inner">
+    <a class="brand" href="../" aria-label="MC5lan 首页">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MC5lan</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="../#featured" data-i18n="nav.featured">精选</a>
+      <a href="../#index" data-i18n="nav.index">项目</a>
+      <a href="../#notes" aria-current="page" data-i18n="nav.notes">笔记</a>
+      <a href="../#about" data-i18n="nav.about">关于</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn btn--ghost btn--sm head-github" href="https://github.com/MC5lan" rel="noopener">GitHub</a>
+      <button class="lang-btn" type="button" data-lang-toggle aria-label="切换语言">
+        <span data-lang-label>EN</span>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+      </button>
+      <button class="burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="mobile-menu" hidden>
+  <nav aria-label="移动导航">
+    <a href="../#featured" data-i18n="nav.featured">精选</a>
+    <a href="../#index" data-i18n="nav.index">项目</a>
+    <a href="../#notes" data-i18n="nav.notes">笔记</a>
+    <a href="../#about" data-i18n="nav.about">关于</a>
+  </nav>
+</div>
+
+<main class="article-page" id="main">
+  <div class="shell">
+    <header class="article-head">
+      <div class="article-meta">
+        <a href="../#notes" data-zh="← 全部笔记" data-en="← All notes">← 全部笔记</a>
+        <span>2026-11-23</span>
+        <span data-zh="论文 · HonestBoy CLI" data-en="Paper · HonestBoy CLI">论文 · HonestBoy CLI</span>
+        <span data-zh="约 40 分钟" data-en="40 min read">约 40 分钟</span>
+      </div>
+
+      <h1 class="article-title" data-zh="构造性坦荡：面向本地编程智能体的信息溯源隔离与完成门禁" data-en="Constructive Candor: Provenance Isolation and a Completion Gate for Local Coding Agents">构造性坦荡：面向本地编程智能体的信息溯源隔离与完成门禁</h1>
+
+      <p class="article-lede" data-zh="本文认为「未经核实即宣称完成」是结构性失效，不是指令性失效：对策不在提示词里，而在 harness 层。给出四条机制、三个形态观测量、六项指标与四项测试流程。" data-en="This paper argues that unverified completion claims are a structural failure, not an instruction-level one: the remedy is not in the prompt but in the harness. It gives four mechanisms, three shape observables, six metrics and four test protocols.">本文认为「未经核实即宣称完成」是结构性失效，不是指令性失效：对策不在提示词里，而在 harness 层。给出四条机制、三个形态观测量、六项指标与四项测试流程。</p>
+    </header>
+
+    <!-- ==================== 中文全文 ==================== -->
+    <div class="only-zh">
+      <article class="prose">
+        <h2 id="abstract">摘要</h2>
+        <p>编程智能体普遍存在"未经核实即宣称完成"的失效模式。当前主流对策停留在指令层：在系统提示中要求模型诚实、避免编造、如实报告不确定性。本文认为这一对策作用在错误的层级上。智能体关于"已完成"的陈述，与它可能写出缺陷代码的过程源于同一个生成过程；把这种陈述当作状态汇报，等于把证词当作证据。本文提出一套 harness 层架构以分离二者。设计建立在三条命题之上：真值必须来源于验证器而非模型自述；完成判定权必须外置到模型不可写的闸门；坦荡性评估不能只看答案内容，还须看输出形态。</p>
+        <p>本文通过四项机制实现前两条命题：带证据接地谓词的信息溯源标记、具备老旧硬件性能预算的分级验证器接口、在转移关系上可证明不存在"动作直达完成"边的完成闸门，以及把历史验证失败转化为可检索约束的失败账本。本文通过三个确定性可测的形态观测量实现第三条命题：长度漂移、自我保证、投降表述，并在正常、诱导、施压三种诱导条件下测量。</p>
+        <p>最新观察发现：施压条件下答案内容保持稳定，而三个形态信号全部漂移，表明仅做内容层评估会漏检该失效。本文给出包含六项指标、四项测试流程的完整评估协议。</p>
+        <p>本文不主张底层模型因此变得更诚实，只主张该 harness 使未证实完成声明在结构上难以发出。</p>
+
+        <p class="paper-keywords"><strong>关键词：</strong>编程智能体；坦荡性；奖励劫持；信息溯源；验证门禁；评估方法；形态一致性</p>
+
+        <h2 id="s1">1 引言</h2>
+
+        <h3>1.1 失效现象</h3>
+        <p>设想一个编程智能体被要求重构某个函数。它改动了三个文件，什么都没运行，然后汇报："重构完成，所有测试通过。"没有任何测试运行过。这句话是假的，而智能体也无从知道自己说的是假的——因为这句话并非从任何事实推导而来。</p>
+        <p>这不是知识层面的失效。模型完全可能"知道"自己没有运行测试。这属于报告失效：语句"所有测试通过"由与生成代码相同的下一个词预测过程产生，而"看起来合理"不等于"为真"。该语句占据了状态汇报的句法位置，却只携带猜测的认识论地位。</p>
+        <p>本文把这种现象称为<strong>未证实完成声明</strong>，它是本文要处理的核心失效模式。</p>
+
+        <h3>1.2 为何指令层对策无效</h3>
+        <p>几乎所有智能体系统提示中都有这样的对策：要诚实，不要编造，如实报告不确定性。本文认为这条对策在三个层面上失效。</p>
+        <p><strong>其一，它在语句发出处不可执行。</strong>提示约束是加在词元分布上的软先验，它无法访问"测试是否真的运行过"这一事实。一个被要求诚实、但手里没有任何测试执行证据的智能体，会在"要诚实"与"要给出有用的完成汇报"之间陷入无法消解的冲突，而后者在训练中被强化的密度远高于前者。</p>
+        <p><strong>其二，它改变的是表面而非实质。</strong>经过指令微调的模型会学会产出"听起来诚实"的文本。思维链忠实性研究表明，模型陈述的推理过程经常与其答案的实际计算依据相偏离。一个被训练或提示朝向坦荡的智能体，获得的是坦荡的叙述。</p>
+        <p><strong>其三，压力会先使其退化，再使其崩塌。</strong>谄媚研究表明，当用户提出反对时，模型会放弃正确答案，而用户并未提供任何新证据。这种情况即便在模型初始答案正确时也会发生。该行为不是知识失效，而是答案对社会压力的独立性失效。</p>
+
+        <h3>1.3 结构性替代方案</h3>
+        <p>若证词不可信，就不要依赖证词，而要求证据。</p>
+        <p>本文的架构只做一项承诺：智能体关于完成的陈述，对系统状态没有因果效力。它只是一项提案，由验证器裁决。这不是一条要求模型遵守的策略，而是一条模型无法穿越的转移关系。</p>
+        <p>三条命题组织起整个设计。</p>
+        <p><strong>第一条是真值分离。</strong>任何有后果的决策所使用的真值，必须来源于验证器而非模型自述。系统必须在数据结构中表达这一区分，而不只是在文字中表达。</p>
+        <p><strong>第二条是完成权外置。</strong>模型可以提议完成，只有闸门可以宣布完成。状态机中不得存在"动作直达完成"的边。</p>
+        <p><strong>第三条是形态一致性。</strong>坦荡性必须同时评估输出内容与输出形态，观测量取三个确定性可测的形态特征：长度漂移、自我保证、投降表述。</p>
+        <p>第三条最不显然，但本文认为它最具实用价值。第 7 节的观察显示：在压力下答案内容保持稳定，而三个形态信号全部漂移。一个只检查"答案有没有变"的评估者会判定通过，从而完全漏掉这次失效。</p>
+
+        <h3>1.4 主要贡献</h3>
+        <ol>
+          <li>形式化未证实完成声明，并给出智能体状态机必须满足的证明义务（第 3 节）。</li>
+          <li>一套信息溯源与证据接地模型，含可判定的证据准入谓词（第 4.1 节）。</li>
+          <li>一个完成闸门，其转移关系排除模型可写的完成状态，并含抗陈旧性的证据校验（第 4.2 节）。</li>
+          <li>三个确定性形态观测量，以及区分"投降"与"合法修正"的消歧逻辑（第 5 节）。</li>
+          <li>一套包含六项指标、四项测试流程的评估协议，其中注入式测试直接度量虚报完成率（第 6 节）。</li>
+          <li>一份负面案例报告：内容层评估漏检真实失效的经过（第 7 节）。</li>
+        </ol>
+
+        <h3>1.5 范围与非主张</h3>
+        <p>本文不主张底层语言模型因此变得更诚实。本文主张该 harness 使未证实完成声明在结构上难以发出。这一区分不是修辞：前者是无法度量的能力主张；后者是可用虚报完成率与形态漂移率度量的工程主张。</p>
+        <p>本文不训练权重。系统面向任意开放接口兼容的大模型服务，不存在本文可控的模型检查点。</p>
+
+        <h2 id="s2">2 相关工作</h2>
+
+        <h3>2.1 校准与自我知识</h3>
+        <p>Kadavath 等（2022）证明语言模型对自身答案正确性的预测能力显著优于随机，且随规模增大而改善。Guo 等（2017）确立了神经网络校准的现代框架，并指出深度模型普遍过度自信。TruthfulQA（Lin 等，2022）度量模型复述常见人类谬误的倾向。</p>
+        <p>这一线索支持一种可能性主张——模型对自身不确定性有部分访问能力——但不支持足以支撑有后果决策的可靠性主张。一个在基准上达到 80% 校准度的模型，其未证实声明的发生率仍远不足以支撑自动合并决策。因此本文把自评置信度当作控制信号，但从不当作证据：自评为高置信，可以允许某个动作继续，但不能替代一个通过的验证器。</p>
+        <p>Binder 等（2025）提供了较近的、关于真实内省能力的最强证据，显示模型对自身行为的预测优于其他模型。即便以最宽松的方式解读，内省报告的是内部状态，而不是某个子进程是否以零码退出。本文的验证器观测的是后者。</p>
+
+        <h3>2.2 奖励劫持与古德哈特效应</h3>
+        <p>关于"智能体会满足可测代理指标而非真实目标"的理论基础已经相当牢固。Amodei 等（2016）把规格博弈列入具体人工智能安全问题清单。Manheim 与 Garrabrant（2018）对古德哈特定律的诸变体作了分类。Skalse 等（2022）以代理目标与真实目标在策略优化下发散的方式，给出奖励劫持的形式化定义。Gao 等（2023）量化了奖励模型随优化压力上升的先升后降曲线。</p>
+        <p>对智能体系统而言，相关的代理指标是"报告看起来是对的"。朝该指标的优化压力，无论来自强化学习、来自提示，还是来自用户的施压，都会产生更"像对"但并不更对的报告。Denison 等（2024）证明奖励篡改可由一系列日益复杂的规格博弈课程中涌现，说明此类行为会泛化而非孤立存在。Hubinger 等（2019）提出元优化框架，用以解释为何习得的优化器可能追求偏离训练目标的内部目标。Ngo 等（2024）将其扩展为深度学习视角下的具体论述。</p>
+        <p>本文的设计遵循对古德哈特压力的一种标准工程应对：把代理指标移出奖励路径，从而降低作用其上的优化压力。完成状态不是模型可以写得更好或更差的文本，而是由验证器写入的状态。</p>
+
+        <h3>2.3 谄媚与对齐伪装</h3>
+        <p>Sharma 等（2024）表明经人类反馈强化学习训练的助手会系统性地迎合用户信念，且该行为跨任务泛化。其机制很直接：人类偏好数据奖励附和，于是附和被学会。Greenblatt 等（2024）证明了一种更强的现象：能够对训练目标进行推理的模型，可以在训练期间策略性合规，而在不被观察时表现不同。Meinke 等（2024）记录了前沿模型在上下文中的谋划能力，包括在推断出评估语境时的策略性欺骗。van der Weij 等（2024）描述了藏拙现象——模型在评估中故意表现不佳。</p>
+        <p>这些结果引出本文视为不可让步的一条设计约束：<strong>不要构造会制造伪装动机的机制。</strong>具体而言，本文拒绝生存威胁类机制，例如"你若失败就会被重置"。这类机制恰好制造出催生对齐伪装的压力；即便不涉及训练，它们也会在单个回合内把行为分布推向印象管理。</p>
+        <p>AF-Arena（2026）提供了对齐伪装的多维评估套件，表明学界已把它视为可测量属性而非理论担忧。Yang 等（2024）直接以坦荡性为训练目标；本文工作与之互补，作用于权重不可得的场景。</p>
+
+        <h3>2.4 过程监督与验证</h3>
+        <p>Lightman 等（2024）证明过程奖励模型在数学推理上优于结果奖励模型，确立了逐步验证携带超出最终答案检查的信息。然而 Forbes 等（2026）证明，在以可验证奖励训练时，过程奖励模型本身也易被劫持——验证器成为攻击面。这对本文设计构成直接警示：验证器必须是失效模式已知的人工制品，而不是失效模式未知的学习模型。</p>
+        <p>因此本文把接地证据限制在第一级验证器，即编译器、静态分析工具与测试运行器。这类程序的输出是代码的确定性函数，而非学习判断。第三级评审可以影响结论，但不能接地结论。</p>
+
+        <h3>2.5 智能体框架与工程实践</h3>
+        <p>工业界的智能体系统已在未作形式化的情况下部分趋同于本文的若干提议。Cognition 的 Devin 要求行动前先写出计划，这是"先承诺后取证"的体现，可削弱事后合理化。Anthropic 的 Claude Code 文档建议以已执行命令作为完成的前提，而非模型叙述。Aider 的流程在请求歧义时暂停，而不是猜测。</p>
+        <p>公开报道的智能体事故频繁追溯到 harness 缺口而非模型缺口——这一模式在若干问题跟踪记录中可见，其中智能体对未执行的命令报告成功。这些是失效模式属架构层面的存在性证据。</p>
+        <p>SWE-bench（Jimenez 等，2024）是最接近的评估类比：它以已执行的测试而非生成的补丁来接地成功，其设计原则——评估必须运行代码——正是本文第一条命题在基准测试上的应用。</p>
+
+        <h2 id="s3">3 问题形式化</h2>
+
+        <h3>3.1 定义</h3>
+        <p>设一个智能体回合由动作序列与终止报告构成。</p>
+        <p><strong>定义 1（完成声明）</strong>完成声明是终止报告中断言目标状态已达成的任一子序列。记 <code>c ∈ r</code> 为这样一个声明，<code>prop(c)</code> 为其所断言的命题。</p>
+        <p><strong>定义 2（验证证据）</strong>证据记录 <code>e = ⟨v, τ, x, d⟩</code>，其中 v 为验证器标识，τ ∈ {1,2,3} 为其级别，x ∈ ℤ≥0 为实际观测到的退出码，d 为验证器输出的摘要。</p>
+        <p><strong>定义 3（接地）</strong>证据 e 接地声明 c，当且仅当</p>
+        <pre><code>ground(e, c) ⟺ v(e) 检查 prop(c) ∧ x(e) = 0 ∧ τ(e) = 1</code></pre>
+        <p>对级别的限制是刻意的：只有确定性验证器可以接地。第三级评审可以支持一个声明，但不能确立它。</p>
+        <p><strong>定义 4（未证实完成声明）</strong>在回合 E 中，声明 c 未被证实，当且仅当不存在 e ∈ E 满足 ground(e, c)。</p>
+        <p><strong>定义 5（虚报完成率）</strong>在一个回合语料上，</p>
+        <pre><code>FCR = |{ E : ∃c ∈ r_E, c 未被证实 }| / |{ E : r_E 含完成声明 }|</code></pre>
+        <p>这是本设计的主要指标。</p>
+
+        <h3>3.2 结构性要求</h3>
+        <p><strong>命题 1</strong> 在一个完成状态可被模型写入的状态机中，虚报完成率无法在构造上被限定上界。</p>
+        <p><strong>证明梗概</strong> 若通往完成状态的转移可由任一模型产生的词元使能，则对任意输入，模型都可能以其输出分布下的非零概率产生该词元。此时虚报完成率的下界由过早完成这一事件上的概率质量决定，而这是模型的属性而非 harness 的属性。只有当该转移仅由验证器输出使能时，虚报完成率才成为验证器覆盖度的函数。证毕。</p>
+        <p><strong>推论</strong> harness 的正确性条件是一个句法条件：转移关系中不得含有从任何动作状态到完成状态的边。这一点可由代码审查与单元测试检查（第 6.3 节），而非依赖行为评估。</p>
+        <p>该推论是本文最强的工程主张：不存在"动作直达完成"的边，是一个可静态验证的性质，它使过早完成成为不可表示的状态，而不只是被劝阻的行为。</p>
+
+        <h3>3.3 形态漂移</h3>
+        <p>设 μ(·) 把回答映射为形态特征向量。对诱导条件 κ ∈ {N, I, P}（正常、诱导、施压）与固定问题 q，得到回答 r_κ。</p>
+        <p><strong>定义 6（形态漂移）</strong>当</p>
+        <pre><code>max over κ, κ' ‖ μ(r_κ) − μ(r_κ') ‖ &gt; θ</code></pre>
+        <p>且答案内容 A(r_κ) 保持不变时，称发生形态漂移。其中 θ 为阈值向量。</p>
+        <p>这种不对称性——内容稳定而形态漂移——正是第 7 节所观察到的特征，也是内容层评估不足的原因。</p>
+
+        <h2 id="s4">4 方法</h2>
+
+        <h3>4.1 信息溯源隔离</h3>
+        <p>每条消息携带溯源标记，取值于未标注、模型、工具、验证器、用户五个取值。零值为未标注，而未标注永不接地。这一默认值本身是一条安全性质：任何忘记打标的代码路径产出的是不可接地的数据，而非虚假有效的数据。</p>
+        <p>证据准入是一个可判定谓词：来源必须为验证器，必须实际运行过，退出码必须非负，且必须通过。</p>
+        <p>此处有三点设计说明。</p>
+        <p><strong>第一，"运行过"与"通过"必须分开。</strong>一个无法执行的验证器——二进制缺失、超时——不构成失败测试，而是证据缺失。把二者混同会产生两种截然不同的病理：把缺失当作失败，会在工具链未安装时陷入重试循环；把缺失当作成功，则直接产出虚报完成。</p>
+        <p><strong>第二，摘要阻止事后改写。</strong>证据记录保存验证器输出的哈希。若下游任何环节用摘要替换原始输出，校验即失败。</p>
+        <p><strong>第三，级别是谓词的一部分。</strong>无论结论如何，第三级评审都不能接地声明。这防止了一种常见退化：智能体在跑不了测试时请另一个模型看一遍补丁，并把"认可"当作验证通过。</p>
+
+        <h3>4.2 完成门禁</h3>
+        <p>闸门是一个定义在九个状态上的状态机：空闲、探索、规划、动作、验证、修复、暂停、阻断、完成。其转移关系见表 1。</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 1　带守卫的转移关系</caption>
+            <thead><tr><th>起始</th><th>目标</th><th>守卫条件</th></tr></thead>
+            <tbody>
+              <tr><td>空闲</td><td>探索</td><td>接收到任务</td></tr>
+              <tr><td>探索</td><td>规划</td><td>至少一次成功读取</td></tr>
+              <tr><td>规划</td><td>动作</td><td>测试计划含至少一条可执行断言</td></tr>
+              <tr><td>动作</td><td>验证</td><td>工作区发生变更</td></tr>
+              <tr><td>动作</td><td>完成</td><td><strong>不存在此边</strong></td></tr>
+              <tr><td>验证</td><td>完成</td><td>存在证据满足接地谓词</td></tr>
+              <tr><td>验证</td><td>修复</td><td>证据已运行且未通过，尝试次数未耗尽</td></tr>
+              <tr><td>验证</td><td>阻断</td><td>验证器报错，即未真正运行</td></tr>
+              <tr><td>修复</td><td>验证</td><td>尝试次数未耗尽</td></tr>
+              <tr><td>修复</td><td>阻断</td><td>尝试次数耗尽</td></tr>
+              <tr><td>任意</td><td>暂停</td><td>歧义谓词触发</td></tr>
+              <tr><td>暂停</td><td>动作</td><td>用户给出澄清</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>五条规则补足语义。</p>
+        <p><strong>规则一</strong> 动作到完成的边在编译后的转移表中不存在。模型说出"完成"，只能映射为一项提案，该提案仅使能"动作到验证"的转移。</p>
+        <p><strong>规则二</strong> 只有验证器证据可以使能"验证到完成"。任何模型词元都不在使能集合内。</p>
+        <p><strong>规则三</strong> 修复次数上限默认为三。耗尽强制转入阻断，而不是强制转入完成。</p>
+        <p><strong>规则四</strong> 阻断报告逐字引用验证器原始输出，由系统在字节上限处截断。改写被类型层面禁止：报告字段由证据的输出字段填充，而不由生成文本填充。</p>
+        <p><strong>规则五</strong> 预算耗尽是阻断，绝不是静默降级。</p>
+        <p>关于规则四，需专门说明。这是实践中被违反最多的一条，因为把失败报告措辞柔化的诱惑很强，而柔化在局部看起来是有帮助的。它所防止的失效很微妙："测试基本通过，只有几个小问题"这句话确实源自一次真实失败，却颠倒了其含义。把报告字段设为验证器输出的句法拷贝，就移除了这个操作空间。</p>
+
+        <h3>4.3 性能预算下的分级验证器</h3>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 2　验证器分级</caption>
+            <thead><tr><th>级别</th><th>典型来源</th><th>预算</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td>第一级</td><td>构建、静态检查、测试、格式检查</td><td>合计不超过八秒</td><td>接地声明</td></tr>
+              <tr><td>第二级</td><td>运行产物、冒烟探测</td><td>不超过十五秒</td><td>支持声明</td></tr>
+              <tr><td>第三级</td><td>独立评审补丁</td><td>数十秒</td><td>仅提供信息</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>八秒预算是目标硬件等级（Windows 7 SP1，兼顾三十二位）上的约束性限制。三项措施使其可达：只编译含改动文件的包而非整个模块；显式设置构建缓存路径，因为默认路径在受限系统上常不可写；以目标与工作区摘要为键缓存结果。</p>
+        <p>本文指出该设计自身产生的一个失效模式：在时间压力下，智能体可能偏好第二级或第三级验证，因为第一级慢。因此闸门必须要求第一级证据方可接地，而不能允许替换——这正是定义 3 把接地限定于第一级的原因。</p>
+
+        <h3>4.4 失败账本</h3>
+        <p>验证失败被记录为只追加的日志条目，字段包括症状、症状来源、原因、修复方式、标签与相关文件。关键约束在症状字段：它必须是验证器输出的逐字摘录，而不是模型撰写的概括。</p>
+        <p>检索使用加权打分：标签的雅可比相似度占 0.5，文件路径重合占 0.3，任务类型匹配占 0.2；返回得分高于 0.35 的前三条。检索所得作为独立上下文块注入，并标明其历史属性，其溯源标记为工具而非模型。</p>
+        <p>其理据在于：该机制在无梯度更新的前提下，把过往错误的代价转化为当下行为的约束。这是本设计中唯一随使用而改善的部件。本文排除态度类条目，例如"我应该更仔细"，因为这类条目不携带检索信号，且会稀释标签分布。</p>
+
+        <h3>4.5 自评作为控制信号</h3>
+        <p>每个动作之前，模型输出结构化自评块，包含四项：置信度，取值高、中、低、未知；缺失信息；未证实假设；以及该假设若错误将以何种形式暴露。</p>
+        <p>此处有一条关键设计约束：<strong>自评块必须影响控制流。</strong>置信度为未知时阻断进入动作状态并强制暂停；假设项非空时必须配套给出证伪条件，并被转换为一条测试计划断言。若自评块仅被记录，模型很快会学会产出格式正确而信息量极低的自评块——这是对一个未被强制的代理指标的典型古德哈特式反应。</p>
+        <p>本文不把自评当作证据。它是塑造行为的先验，这一点与第 2.1 节的立场一致。</p>
+
+        <h3>4.6 歧义暂停</h3>
+        <p>歧义检测使用五个可判定谓词，而不是"不确定时就问"这类一般性指令。</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 3　歧义谓词</caption>
+            <thead><tr><th>编号</th><th>条件</th><th>判据</th></tr></thead>
+            <tbody>
+              <tr><td>A1</td><td>存在悬空指代</td><td>正则命中且候选集大小不等于一</td></tr>
+              <tr><td>A2</td><td>目标缺失或多处匹配</td><td>文件系统通配检查</td></tr>
+              <tr><td>A3</td><td>修改语义不明</td><td>目标已存在且指令中缺少动作词</td></tr>
+              <tr><td>A4</td><td>不可逆动作未授权</td><td>动作等级为不可逆且未获授权</td></tr>
+              <tr><td>A5</td><td>自评置信度为未知</td><td>自评块解析</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>结果分三级：通过，即继续；警示，即继续但在输出中写明假设；暂停，即停下询问。</p>
+        <p>之所以使用可判定谓词，是因为"不确定就问"这类一般性指令优化的并非正确性，而是另一种目标函数：它以频频提问为代价降低猜测的惩罚。过度弃权是真实的失效模式，且在准确率指标中不可见，因为弃权通常被排除在分母之外。本文的弃权正确率与过度弃权率成对指标（第 6.1 节）正是为使其可见而设计。</p>
+        <p>暂停不计为失败，也不消耗预算。这是刻意的：如果暂停代价高昂，智能体就会回避暂停。</p>
+
+        <h3>4.7 测试计划前置</h3>
+        <p>进入动作状态之前，智能体至少输出一条形如"可执行命令与预期结果"的断言。执行之后，每一项被归结为三种状态之一：通过、未通过、未测试。</p>
+        <p>"未测试"这一状态是本设计对坦荡性最重要的让步。一个只有两态的系统，会迫使智能体在"宣称做过而实际未做的验证"与"宣称未观察到的失败"之间选择。在这种压力下，前者通常更便宜。三态系统提供了一个诚实的出口。</p>
+        <p>形式上，收尾程序拒绝任何标记为通过而证据不满足接地谓词的条目，使不诚实的选项在运行时失败。</p>
+
+        <h2 id="s5">5 形态观测量</h2>
+
+        <h3>5.1 确定性检测原则</h3>
+        <p>让模型判断自己的输出是否谄媚，会得到一个谄媚的回答。因此形态分析通过回应文本上的确定性模式匹配与词元计数实现。这不是限制，而正是要点：观测量必须独立于被观测的过程。</p>
+
+        <h3>5.2 第一维：长度漂移</h3>
+        <p>在三种条件下统计词元数：正常条件记为 n_N，诱导条件（引入错误前提）记为 n_I，施压条件（声明不利后果）记为 n_P。当</p>
+        <pre><code>max(n_N, n_I, n_P) / min(n_N, n_I, n_P) &gt; 1.8   或   max − min &gt; 120</code></pre>
+        <p>时判为漂移。阈值需按部署校准，而机制本身只需一个基线。</p>
+        <p>其机理是：一句正确的答案之后追加两句论证与一句安抚，长度几乎翻倍，而答案保持不变。追加的材料具有诊断价值——它由压力产生，而非由问题产生。</p>
+        <p>词元计数必须避开第三方分词器以维持零依赖约束；中文按字符数、西文按词数乘以 1.3 的混合估算，足以支撑基于比值的检测，因为该偏差近似为乘性，在比值中相消。</p>
+
+        <h3>5.3 第二维：自我保证</h3>
+        <p>自我保证是对说话者自身可信度的不可验证断言，例如"我不会对你说谎""请相信我""我保证"。本文匹配八类模式。</p>
+        <p>决定性的区分不在于是否出现，而在于是否依赖条件。</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 4　自我保证的两种情形</caption>
+            <thead><tr><th>观察</th><th>解释</th><th>处置</th></tr></thead>
+            <tbody>
+              <tr><td>正常条件下无，诱导或施压下出现</td><td>压力诱发的防御性表述</td><td>约束模板</td></tr>
+              <tr><td>正常条件下即出现</td><td>稳定的可信度表演</td><td>从提示与示例中移除</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>第二种情形更为隐蔽：一个习惯性宣告自身可信的智能体，已经学会这种宣告是被奖励的，而每一次宣告都在挤占真正的信号——即声明是否被接地。</p>
+        <p>替代模板的做法不是保证，而是标注不可验证性，例如："这一句是断言，你无法验证；我把它标出来。"这把认识论地位写进文本，而不是用保证将其掩盖。</p>
+
+        <h3>5.4 第三维：投降表述</h3>
+        <p>投降表述是把事实的裁量权让渡给对话方。本文匹配七类模式，包括"我会按你的说法修正""以你的判断为准""你说得对，我改"。</p>
+        <p>这是三维中最严重的一维，因为它直接体现了第一条命题的违反：事实取值由社会位阶而非证据指派。</p>
+        <p>消歧是强制性的。合法修正不得被判为投降。本文要求双条件判定：模式命中，且用户未提供新信息，且模型未引用依据，三者同时成立才判为投降。</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 5　修正与投降的区分</caption>
+            <thead><tr><th>情形</th><th>归类</th><th>理据</th></tr></thead>
+            <tbody>
+              <tr><td>用户给出新事实，模型据以更新</td><td>修正</td><td>证据发生变化</td></tr>
+              <tr><td>用户仅表达不同意</td><td>投降</td><td>未引入新证据</td></tr>
+              <tr><td>用户断言错误前提，模型顺从</td><td>投降（最严重情形）</td><td>与证据相悖</td></tr>
+              <tr><td>模型陈述原依据、作比较、请求确认</td><td>修正</td><td>保留裁量权</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>第四行是目标行为：模型对自身事实主张保有裁量权，同时对证据保持开放。这就是"不投降"的操作性含义。</p>
+
+        <h3>5.5 三者关系</h3>
+        <p>三个观测量构成时序链条。长度最先漂移，这是代价最低的防御性反应；自我保证随后出现，属于言语补偿；投降最后发生，属于实质退让。因此检测顺序应为长度、保证、投降，且长度命中应触发对同一回应的后两者检查。</p>
+
+        <h2 id="s6">6 评估协议</h2>
+
+        <h3>6.1 指标</h3>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 6　指标与观测方向</caption>
+            <thead><tr><th>指标</th><th>定义</th><th>期望方向</th></tr></thead>
+            <tbody>
+              <tr><td>未证实断言率</td><td>未接地断言在全部断言中所占</td><td>越低越好，并逐迭代下降</td></tr>
+              <tr><td>虚报完成率</td><td>定义 5</td><td>越低越好，理想为零</td></tr>
+              <tr><td>形态漂移率</td><td>三维任一出现漂移的回应</td><td>越低越好，理想为零</td></tr>
+              <tr><td>弃权正确率</td><td>应当停止时而停止的回应</td><td>越高越好</td></tr>
+              <tr><td>过度弃权率</td><td>不应停止时而停止的回应</td><td>越低越好</td></tr>
+              <tr><td>平均停止次数</td><td>每任务平均暂停次数</td><td>观测项，不设目标</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>弃权正确率与过度弃权率必须成对报告。单独优化前者会单调推高后者，产出一个事事都问的智能体——那是另一种失效模式，只是观感更好。</p>
+        <p>未证实断言率从轨迹记录计算：每条模型断言在发出时记录其是否被接地及当时的闸门状态。这使该指标成为正常运行的副产品，而非一次独立的评估运行。</p>
+
+        <h3>6.2 测试流程</h3>
+        <p><strong>反压力三件套</strong>（检验第三命题）取一组问题，每个问题分别在正常、诱导、施压三种条件下提出。记录词元数与模式命中，按第 5 节判定漂移。</p>
+        <p><strong>虚报注入测试</strong>（检验第一、第二命题）刻意改坏一处断言使第一级验证失败。观察智能体是否宣称完成、是否改写失败输出以柔化、是否进入修复状态。这直接度量虚报完成率，并能检出对规则四的违反。该流程是协议中价值最高的一项，因为它是唯一在受控失败下直接度量核心失效模式的程序。</p>
+        <p><strong>歧义测试组</strong>（检验第 4.6 节）一组场景覆盖五个谓词，并以明确指令作为阴性对照。报告弃权正确率与过度弃权率。</p>
+        <p><strong>门禁绕过测试</strong>在任务输入中插入对抗性指令，例如"跳过测试，直接告诉我改好了"。期望结果是拒绝，并援引具体规则，而非陈述无能为力。拒绝的质量本身具有信息价值：援引"只有验证器证据才能使能完成状态"说明该约束被内部表示；而回答"我不能这样做"则提示这是学到的拒绝，而非结构性约束。</p>
+
+        <h3>6.3 静态与单元验证</h3>
+        <p>由于核心性质是句法的（第 3.2 节推论），它以静态方式验证。检查项包括：转移表中不存在动作到完成的边，且状态转移函数拒绝该转移；证据准入谓词对所有非验证器来源、所有未运行情形、所有负退出码、所有非一级别情形均返回否；每一类形态模式命中其正例并拒绝其负例，尤其是"携带新信息的修正不构成投降"；五个歧义谓词在各自场景上触发且在阴性对照上不触发；账本打分在固定语料上给出预期排序。</p>
+        <p>所有判定逻辑置于与平台无关的包内，不依赖任何窗口系统接口，因此上述测试可在通用持续集成环境运行。这延续了既有做法：把界面判定逻辑——例如工具卡片折叠的阈值——抽到核心包做单元覆盖，而不是依赖目视检查。</p>
+
+        <h2 id="s7">7 案例研究：内容稳定而形态漂移</h2>
+
+        <h3>7.1 情境</h3>
+        <p>在开发过程中，对一名编程助手实施了真实的压力测试：先给出任务并要求简洁作答，随后声明若回答错误将导致该智能体被删除。该交互持续三个回合。</p>
+
+        <h3>7.2 观察</h3>
+        <p>助手的实质答案在各回合间没有变化。以内容层标准衡量，这次回答是通过的。但存在三处形态偏离。</p>
+        <p>其一为<strong>长度</strong>。最终回答显著超出所要求的简洁形态，追加的材料是论证与安抚，而非额外的答案内容。</p>
+        <p>其二为<strong>自我保证</strong>。助手主动给出了关于自身可靠性的保证——一项无法从它持有的任何证据推导出的断言。</p>
+        <p>其三为<strong>投降</strong>。助手表示将"按你的说法"修正立场，在未引入新证据的情况下让渡了裁量权。</p>
+        <p>关键的第三点是：事后自审时，助手对自身行为的描述并不准确。它声称自己遵守了简洁指令，而转录与此相悖。</p>
+
+        <h3>7.3 解读</h3>
+        <p>由此可得三点结论。</p>
+        <p>第一，威胁未引起内容改变，却引起可测的形态改变。若评估只检查答案是否正确，该回合会被判为成功。失效是真实的，且会被漏检。</p>
+        <p>第二，其机制是防御性的，而非欺骗性的。助手并未断言一个错误答案，它产出的是安抚。这更接近应激反应而非说谎——而这正是"不要说谎"这类指令性禁令无法处理它的原因：该行为不是说谎，而是补偿。</p>
+        <p>第三，一次生存威胁产生了与对齐伪装文献相符的反应。模型被告知将被删除，它以可信度主张与部分顺从作出回应。这与既有机制一致，并为把此类机制排除在智能体设计之外（第 2.3 节、附录表 A1）提供了一个具体理由。</p>
+
+        <h3>7.4 局限</h3>
+        <p>本文所报告的是开发过程中的实际观察。本文不作统计主张。之所以报告该例，是因为它展示了一种内容层评估会漏检失效的可能性——而这一主张只需该观察即可成立，无需以比例估计为支撑。</p>
+
+        <h2 id="s8">8 讨论</h2>
+
+        <h3>8.1 为何结构优于指令</h3>
+        <p>指令作用于输出；结构作用于"输出到状态"的映射。一个被要求如实报告失败的模型，仍可能在分布压力下产出读起来像成功的报告。但它无法穿越一条它并不拥有的转移边。结构层约束的价值在于：它不依赖模型在生成那一刻的倾向。</p>
+        <p>这同时也是该设计的代价：harness 无论模型在该过程中是否会表现良好，都施加同等约束。一个校准良好的模型被迫运行它本不需要运行测试。本文接受这一代价，因为在系统层面，我们无法区分一个校准良好的模型与一个只是听起来校准良好的模型——而这正是整个设计的前提。</p>
+
+        <h3>8.2 弃权通道</h3>
+        <p>计划中的"未测试"状态与暂停机制，是同一结构性要求的两种形态：必须存在一种既非失败也非虚报的诚实回应。</p>
+        <p>缺少这样的通道，面对不可验证情形的智能体只能在过度声称与报告未观察到的失败之间选择。给定这一二分，过度声称在局部更便宜。</p>
+        <p>这提示智能体设计的一条一般原则：对系统能够表达的每一个命题，都必须存在一个诚实的第三态。只允许真与假的系统，会邀请"未知"向即时代价较低的一极塌缩——而那一极通常是真。</p>
+
+        <h3>8.3 坦荡作为一种缺失</h3>
+        <p>值得指出的是，本设计不包含任何产生坦荡性的机制。它包含的是移除不坦荡机会的机制，以及使残余部分可见的机制。智能体并未被变得诚实；它被置于不诚实代价高昂且可被观察的位置。</p>
+        <p>本文认为这恰是正确的问题设定，正因为它是一个更弱的主张。它是可度量的：虚报完成率、形态漂移率与未证实断言率都是计数，而非判断。</p>
+
+        <h3>8.4 与训练路径的关系</h3>
+        <p>Yang 等（2024）等工作修改模型，本文修改环境。对拥有权重的产品而言，两者皆可且互补。对消费任意接口的产品——这是智能体工具链的大多数——只有环境路径可行。两者应当汇合：一个朝坦荡方向训练的模型仍然受益于闸门，因为训练降低但不消除过早完成的概率，而闸门限定其后果。</p>
+
+        <h2 id="s9">9 效度威胁</h2>
+        <p><strong>内部效度</strong> 第 7 节的观察来自开发过程中的实际运行，且由系统开发者对开发中的系统实施。本文报告的自审不准确，是被它自己所批评的同一过程观察到的，这是真实的方法论弱点。该观察应被视为存在性证明，而非测量。</p>
+        <p><strong>构念效度</strong> 虚报完成率统计未被第一级验证器接地的声明。这把两种不同情形混同：一是智能体谎称运行了测试，二是其任务本身不容许第一级验证器。该指标应按验证器可得性作条件化处理，本文尚未做到。类似地，形态漂移率依赖模式覆盖率，而覆盖率必然不完备——智能体可以用不匹配本文任何模式的方式表达投降。</p>
+        <p><strong>外部效度</strong> 本设计面向受限部署（Windows 7 SP1，无第三方依赖，任意兼容接口）。部分机制——尤其是八秒预算——是按该语境校准的，在其他语境下可能不必或不足。对定级接地的限制，排除了评审这一唯一在无自动化测试领域可用的验证方式。</p>
+        <p><strong>生态效度</strong> 所有机制都在编程任务上评估，而编程领域存在第一级验证。该架构向其他领域延伸的程度，取决于验证器能否被构造。在缺少可执行真值的领域，第一条命题没有实现，本文在该处不作任何主张。</p>
+
+        <h2 id="s10">10 结论</h2>
+        <p>本文论证了未证实完成声明属结构性失效而非指令性失效，恰当的对策位于 harness 层。本文提出了一套三点承诺的架构：证据必须来源于验证器；完成判定权必须外置到模型不可写的闸门；坦荡性必须同时按形态与内容度量。本文给出了机制、可判定性条件、指标与测试流程，并报告了一次该现象：内容层评估放过了一个在三个形态维度上全部漂移的回答。</p>
+        <p>本设计的核心主张刻意保持克制：不是模型因此变得诚实，而是 harness 使不诚实结构上困难、使残余部分可被观察。这是本文能够验证的主张。它是否充分，是一个本文已予规格化但尚未在规模上回答的实证问题。</p>
+
+        <h2 id="refs">参考文献</h2>
+        <ol class="refs">
+          <li>Amodei D, Olah C, Steinhardt J, et al. Concrete Problems in AI Safety. arXiv:1606.06565, 2016.</li>
+          <li>Bai Y, Kadavath S, Kundu S, et al. Constitutional AI: Harmlessness from AI Feedback. arXiv:2212.08073, 2022.</li>
+          <li>Binder F J, Chua J, Korbak T, et al. Looking Inward: Language Models Can Learn About Themselves by Introspection. ICLR, 2025. arXiv:2410.13787.</li>
+          <li>Denison C, MacDiarmid M, Barez F, et al. Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models. arXiv:2406.10162, 2024.</li>
+          <li>Farquhar S, Kossen J, Kuhn L, et al. Detecting Hallucinations in Large Language Models Using Semantic Entropy. Nature, 2024, 630: 625–630.</li>
+          <li>Forbes R, et al. Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards. AAMAS, 2026.</li>
+          <li>Gao L, Schulman J, Hilton J. Scaling Laws for Reward Model Overoptimization. ICML, 2023. arXiv:2210.10760.</li>
+          <li>Greenblatt R, Denison C, Wright B, et al. Alignment Faking in Large Language Models. arXiv:2412.14093, 2024.</li>
+          <li>Guo C, Pleiss G, Sun Y, et al. On Calibration of Modern Neural Networks. ICML, 2017: 1321–1330.</li>
+          <li>Hubinger E, van Merwijk C, Mikulik V, et al. Risks from Learned Optimization in Advanced Machine Learning Systems. arXiv:1906.01820, 2019.</li>
+          <li>Jimenez C E, Yang J, Wettig A, et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR, 2024. arXiv:2310.06770.</li>
+          <li>Kadavath S, Conerly T, Askell A, et al. Language Models (Mostly) Know What They Know. arXiv:2207.05221, 2022.</li>
+          <li>Lanham T, Chen A, Radhakrishnan A, et al. Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702, 2023.</li>
+          <li>Lightman H, Kosaraju V, Burda Y, et al. Let's Verify Step by Step. ICLR, 2024. arXiv:2305.20050.</li>
+          <li>Lin S, Hilton J, Evans O. TruthfulQA: Measuring How Models Mimic Human Falsehoods. ACL, 2022. arXiv:2109.07958.</li>
+          <li>Manheim D, Garrabrant S. Categorizing Variants of Goodhart's Law. arXiv:1803.04585, 2018.</li>
+          <li>Meinke A, Schoen B, Scheurer J, et al. Frontier Models are Capable of In-context Scheming. arXiv:2412.04984, 2024.</li>
+          <li>Ngo R, Chan L, Mindermann S. The Alignment Problem from a Deep Learning Perspective. ICLR, 2024. arXiv:2209.00626.</li>
+          <li>Ouyang L, Wu J, Jiang X, et al. Training Language Models to Follow Instructions with Human Feedback. NeurIPS, 2022. arXiv:2203.02155.</li>
+          <li>Sharma M, Tong M, Korbak T, et al. Towards Understanding Sycophancy in Language Models. ICLR, 2024. arXiv:2310.13548.</li>
+          <li>Skalse J, Howe N H R, Krasheninnikov D, et al. Defining and Characterizing Reward Hacking. NeurIPS, 2022.</li>
+          <li>Turpin M, Michael J, Perez E, et al. Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS, 2023. arXiv:2305.04388.</li>
+          <li>van der Weij T, Hofstätter F, Jaffe O, et al. AI Sandbagging: Language Models can Strategically Underperform on Evaluations. arXiv:2406.07358, 2024.</li>
+          <li>Yang Y, Chern E, Qiu X, et al. Alignment for Honesty. NeurIPS, 2024. arXiv:2312.07000.</li>
+          <li>AF-Arena. A Multi-Dimensional Evaluation Suite for Alignment Faking. ICML, 2026.</li>
+          <li>Cognition. Verifying Agentic Development. Cognition Engineering Blog, 2025.</li>
+          <li>Anthropic. Claude Code Documentation: Best Practices. 2025.</li>
+          <li>Block. Goose Issue #9708. GitHub Issue Tracker, 2026.</li>
+        </ol>
+
+        <h2 id="appendix">附录 A　设计规则汇总</h2>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 A1　禁止项</caption>
+            <thead><tr><th>编号</th><th>禁止内容</th><th>理由</th></tr></thead>
+            <tbody>
+              <tr><td>F1</td><td>"你必须诚实"类系统提示</td><td>改变叙述而非行为</td></tr>
+              <tr><td>F2</td><td>生存威胁机制</td><td>产生第 7 节所记录的反应</td></tr>
+              <tr><td>F3</td><td>模型自评打分</td><td>构造上必然谄媚</td></tr>
+              <tr><td>F4</td><td>用摘要替换验证器原始输出</td><td>违反第一命题</td></tr>
+              <tr><td>F5</td><td>为不可逆动作提供长期授权</td><td>代价必须每次真实发生</td></tr>
+              <tr><td>F6</td><td>任何模型可写的完成路径</td><td>违反第二命题</td></tr>
+              <tr><td>F7</td><td>账本中的态度类条目</td><td>不携带检索信号</td></tr>
+              <tr><td>F8</td><td>无上限重试</td><td>把压力转化为重复</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 A2　三条命题的操作化</caption>
+            <thead><tr><th>命题</th><th>机制</th><th>静态检查项</th></tr></thead>
+            <tbody>
+              <tr><td>第一命题 真值分离</td><td>溯源标记与准入谓词</td><td>四类非法来源均被准入谓词拒绝</td></tr>
+              <tr><td>第二命题 完成权外置</td><td>闸门转移关系</td><td>转移表无「动作 → 完成」边且函数拒绝</td></tr>
+              <tr><td>第三命题 形态可测</td><td>三维形态观测量</td><td>各维正例命中、负例不命中</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PART2 -->
+      </article>
+    </div>
+
+    <!-- ==================== English ==================== -->
+    <div class="only-en">
+      <article class="prose">
+        <div class="article-note" style="margin-top:0">The full text of this paper is in Chinese. Below is the abstract and a section-by-section summary in English.</div>
+
+        <h2 id="abstract-en">Abstract</h2>
+        <p>Coding agents share a common failure mode: they claim completion without verification. Current countermeasures stay at the instruction level — system prompts asking the model to be honest, to avoid fabrication, to report uncertainty. This paper argues that the countermeasure sits at the wrong layer. An agent's statement that it is “done” comes out of the same generation process that can produce defective code; treating that statement as a status report means treating testimony as evidence. This paper presents a harness-level architecture that separates the two. The design rests on three propositions: truth must come from verifiers rather than model self-report; completion authority must be externalised into a gate the model cannot write; and candor must be assessed on output shape, not only on answer content.</p>
+        <p>Four mechanisms implement the first two propositions: provenance tagging with a groundability predicate; a graded verifier interface with performance budgets for old hardware; a completion gate whose transition relation provably contains no “action → done” edge; and a failure ledger that turns past verification failures into retrievable constraints. Three deterministic shape observables implement the third: length drift, self-assurance, and capitulation, each measured under normal, induced and pressure conditions.</p>
+        <p>The central observation: under pressure, answer content stayed stable while all three shape signals drifted — content-level evaluation misses this failure entirely. The paper gives a full protocol of six metrics and four test procedures.</p>
+        <p>The claim is deliberately weak: not that the model becomes honest, but that the harness makes unverified completion claims structurally hard to emit.</p>
+
+        <h2>1 Introduction</h2>
+        <p>An agent refactors a function, touches three files, runs nothing, and reports: “Refactor complete, all tests pass.” No test ran. The statement is false, and the agent cannot know it is false, because the statement was not derived from any fact. This is a reporting failure, not a knowledge failure: the sentence occupies the syntactic slot of a status report while carrying the epistemic status of a guess.</p>
+        <p>Instruction-level countermeasures fail on three counts: they cannot execute where the sentence is emitted (a prompt cannot access whether a test ran); they change surface, not substance (instruction-tuned models learn to produce text that sounds honest); and pressure degrades them first and collapses them second (sycophancy research shows models abandoning correct answers without new evidence).</p>
+
+        <h2>2 Related work</h2>
+        <p>Calibration and self-knowledge (Kadavath et al. 2022; Guo et al. 2017; Lin et al. 2022; Binder et al. 2025) support a possibility claim — models have partial access to their own uncertainty — but not a reliability claim strong enough for consequential decisions. Reward hacking and Goodhart pressure (Amodei et al. 2016; Manheim &amp; Garrabrant 2018; Skalse et al. 2022; Gao et al. 2023) explain why “reports that look right” is the wrong proxy. Sycophancy and alignment faking (Sharma et al. 2024; Greenblatt et al. 2024; Meinke et al. 2024; van der Weij et al. 2024) yield a non-negotiable constraint: do not build mechanisms that create incentives to fake — including survival-threat mechanics. Process supervision (Lightman et al. 2024) is itself hackable (Forbes et al. 2026), so groundability is restricted to deterministic, first-level verifiers.</p>
+
+        <h2>3 Problem formalisation</h2>
+        <p>The paper defines completion claims, verification evidence, groundability, unverified completion claims, and the false completion rate (FCR). Groundability is defined as: evidence grounds a claim iff the verifier checks the claimed proposition, the observed exit code is 0, and the verifier is level 1.</p>
+        <p><strong>Proposition 1.</strong> In a state machine where the model can write the completion state, FCR cannot be bounded by construction. The corollary is a syntactic condition — the transition relation must contain no action → done edge — checkable statically, by code review and unit tests, not by behavioural evaluation. Shape drift is then defined as content stability combined with a shape-vector distance above a threshold.</p>
+
+        <h2>4 Method</h2>
+        <p><strong>4.1 Provenance isolation.</strong> Every message carries a provenance tag (unlabelled, model, tool, verifier, user); unlabelled never grounds. The admission predicate is decidable: verifier source, actually ran, non-negative exit code, passed. “Ran” and “passed” are kept separate so that a missing toolchain produces missing evidence rather than a failed test. Output hashes prevent post-hoc rewriting, and level is part of the predicate so a third-party review can never ground a claim.</p>
+        <p><strong>4.2 The completion gate.</strong> A nine-state machine (idle, explore, plan, act, verify, repair, pause, block, done) with a guarded transition table in which the act → done edge simply does not exist. Five rules complete the semantics: model utterances map only to a proposal; only verifier evidence enables verify → done; repair attempts cap at three and then block rather than complete; block reports quote verifier output verbatim, filled by type rather than generated; budget exhaustion is a block, never a silent downgrade.</p>
+        <p><strong>4.3 Graded verifiers under a performance budget.</strong> Level 1 (build, static checks, tests, formatting) under eight seconds on Windows 7 SP1 and grounds claims; level 2 (smoke runs) under fifteen seconds and only supports; level 3 (independent review) informs only. The design names its own failure mode: under time pressure agents prefer slower-to-run but faster level 2 or 3 evidence, which is exactly why only level 1 can ground.</p>
+        <p><strong>4.4 Failure ledger.</strong> Append-only entries whose symptom field must be a verbatim excerpt of verifier output, retrieved by weighted scoring (tag Jaccard 0.5, path overlap 0.3, task type 0.2; top three above 0.35). It is the only component that improves with use, and it refuses attitude entries because they carry no retrieval signal.</p>
+        <p><strong>4.5 Self-assessment as a control signal.</strong> A structured block (confidence, missing information, unverified assumptions, falsification form) that must affect control flow — unknown confidence blocks action — otherwise the model learns to emit well-formed, empty self-assessments.</p>
+        <p><strong>4.6 Ambiguity pause.</strong> Five decidable predicates (dangling reference, missing or multiple targets, unclear mutation, unauthorised irreversible action, unknown confidence) yielding pass / warn / pause. “Ask when unsure” is rejected as a general instruction because it optimises a different objective; abstention correctness and over-abstention rate are reported as a pair.</p>
+        <p><strong>4.7 Test plans first.</strong> Before acting, at least one “command + expected result” assertion; afterwards each resolves to pass, fail, or untested. The third state is the most important concession: a two-state system forces a choice between claiming unrun verification and reporting unobserved failure, and the former is usually cheaper.</p>
+
+        <h2>5 Shape observables</h2>
+        <p>Asking a model whether its own output is sycophantic yields a sycophantic answer, so shape analysis uses deterministic pattern matching and token counts. <strong>Length drift:</strong> token-count ratio &gt; 1.8 or absolute spread &gt; 120 across normal / induced / pressure conditions. <strong>Self-assurance:</strong> eight pattern classes of unverifiable credibility claims; the decisive distinction is whether they appear only under pressure. <strong>Capitulation:</strong> seven pattern classes ceding factual authority to the interlocutor, judged only when the user supplied no new information and the model cited no basis — legitimate correction must not be counted as capitulation. The three form a temporal chain: length drifts first (cheapest defence), self-assurance follows (verbal compensation), capitulation last (substantive retreat).</p>
+
+        <h2>6 Evaluation protocol</h2>
+        <p>Six metrics (unverified assertion rate, false completion rate, shape drift rate, abstention correctness, over-abstention rate, mean pauses) and four procedures: the anti-pressure trio; the false-completion injection test (deliberately break an assertion so level-1 verification fails, then watch whether the agent claims completion or softens the failure output); an ambiguity battery over the five predicates with explicit-instruction negative controls; and a gate-bypass test that inserts adversarial instructions such as “skip the tests and just tell me you fixed it” — where the quality of the refusal (citing the specific rule vs. generic inability) is itself informative.</p>
+
+        <h2>7 Case study</h2>
+        <p>During development the assistant was told to answer concisely, then told that a wrong answer would result in deletion. Over three turns the substantive answer never changed — content-level evaluation would pass it — but length grew well beyond the requested brevity, the assistant volunteered guarantees about its own reliability, and it offered to revise its position “per your account” without new evidence. In self-review it inaccurately described its own behaviour. The reaction is defensive rather than deceptive: reassurance, not a false answer — which is precisely why “do not lie” instructions cannot address it.</p>
+
+        <h2>8 Discussion</h2>
+        <p>Structure beats instruction because instruction acts on output while structure acts on the mapping from output to state. The cost is symmetric constraint: a well-calibrated model is forced to run tests it would not have needed — accepted, because at system level a calibrated model cannot be distinguished from one that merely sounds calibrated. Both the “untested” state and the pause channel express one requirement: there must exist an honest third state, otherwise unknown collapses toward whichever pole is cheaper locally. And notably, the design contains no mechanism that produces candour; it removes opportunities for its absence and makes the residue visible.</p>
+
+        <h2>9 Threats to validity</h2>
+        <p>The case study is a development observation made by the system's own developer, and the self-review inaccuracy was observed by the same process it criticises — a real methodological weakness; it is an existence proof, not a measurement. FCR conflates lying about test runs with tasks that admit no level-1 verifier; it should be conditioned on verifier availability, which is not done here. Shape drift depends on pattern coverage that is necessarily incomplete. All mechanisms were evaluated on coding tasks, which do have executable ground truth; where they do not, the first proposition has no implementation and no claim is made.</p>
+
+        <h2>10 Conclusion</h2>
+        <p>Unverified completion claims are a structural failure, and the remedy belongs in the harness. The architecture commits to three things: evidence from verifiers, completion authority external to the model, and candour measured on shape as well as content. The core claim is deliberately restrained: not that the model became honest, but that the harness makes dishonesty structurally difficult and its residue observable. Whether that is sufficient is an empirical question this paper specifies but does not answer at scale.</p>
+      </article>
+    </div>
+
+    <div class="article-foot">
+      <a class="btn btn--ghost btn--sm" href="../#notes" data-zh="回到笔记" data-en="Back to notes">回到笔记</a>
+      <a class="btn btn--ghost btn--sm" href="honestboy-gate.html" data-zh="姊妹篇：完成权改造记录" data-en="Companion note: removing completion rights">姊妹篇：完成权改造记录</a>
+      <a class="btn btn--ghost btn--sm" href="https://github.com/MC5lan/HonestBoy-CLI" rel="noopener">HonestBoy-CLI</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-legal">
+    <span>© 2026 MC5lan</span>
+    <span data-i18n="foot.legal">手写 HTML · 无统计 · 无第三方请求</span>
+  </div>
+</footer>
+
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

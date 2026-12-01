@@ -11,9 +11,10 @@ index.html                     ← 首页
 404.html
 .nojekyll
 notes/
-  honestboy-gate.html          ← 笔记详情页（完成权那篇）
+  constructive-candor.html     ← 论文：构造性坦荡（全文 + 表格 + 参考文献）
+  honestboy-gate.html          ← 笔记：完成权改造记录
 assets/
-  style.css                    ← tokens / 版式 / 组件 / 响应式 / 打印
+  style.css                    ← tokens / 版式 / 组件 / 论文排版 / 移动端 / 打印
   site.js                      ← 交互：主题、顶栏滚动态、移动抽屉、滚动进场
   i18n.js                      ← 中英切换（字典 + 两种标记法）
   favicon.svg
@@ -35,6 +36,15 @@ scripts/
 | 现在 | `#now` | 正在推的事（HonestBoy-CLI）与排队中的事 |
 | 关于 | `#about` | 为什么盯着旧机器、一个人干活的代价 |
 | 联系 | `#contact` | 邮箱 + 链接，明确写「展示不是接单」 |
+
+## 笔记
+
+两篇，都是关于同一件事——怎么让「完成」这句话不再由模型说了算：
+
+- `notes/constructive-candor.html`：论文《构造性坦荡》，24 页 PDF 排成网页，含 8 张表格、28 条参考文献。中文全文 + 英文摘要与分节小结，切换语言在两种正文之间换，不靠字典。
+- `notes/honestboy-gate.html`：工程侧改造记录，段落用 `data-zh` / `data-en` 成对写。
+
+论文页的语言切换用容器分栏：`.only-zh` / `.only-en`，靠 `html[data-lang]` 控制显示，整块中文正文不会进 DOM 两次。
 
 ## 双语
 
