@@ -1,0 +1,67 @@
+{
+  "owner": "MC5lan",
+  "tracks": [
+    {
+      "id": "legacy-ai",
+      "title": "老机器上的 AI",
+      "note": "没人再发补丁的系统，也还有人要干活。"
+    },
+    {
+      "id": "local-docs",
+      "title": "本地优先的文档工具",
+      "note": "扫描件、装订孔、红章——原件一个字节不动，副本要能归档。"
+    },
+    {
+      "id": "eve-infra",
+      "title": "EVE 军团基建",
+      "note": "给一群人一起玩用的东西，坏一次就有人半夜在语音里骂。"
+    }
+  ],
+  "projects": [
+    {
+      "repo": "WIN7Harness",
+      "track": "legacy-ai",
+      "year": 2026,
+      "lang": "Go",
+      "stars": 5,
+      "pushed": "2026-12-01",
+      "desc": "在 Windows 7 SP1 上跑起来的本地 AI 编程智能体。纯 Go、单文件、零运行时依赖。"
+    },
+    {
+      "repo": "HonestBoy-CLI",
+      "track": "legacy-ai",
+      "year": 2026,
+      "lang": "Go",
+      "stars": 1,
+      "pushed": "2026-11-28",
+      "desc": "在工作区里读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才能把回合标记为 done。"
+    },
+    {
+      "repo": "restoria",
+      "track": "local-docs",
+      "year": 2026,
+      "lang": "C#",
+      "stars": 1,
+      "pushed": "2026-11-24",
+      "desc": "把装订档案的平面扫描件，离线还原成方向端正、干净的 A4 归档页。原图一个字节不动。"
+    },
+    {
+      "repo": "eve-kook-mumble-bridge",
+      "track": "eve-infra",
+      "year": 2026,
+      "lang": "JavaScript",
+      "stars": 1,
+      "pushed": "2026-08-09",
+      "desc": "KOOK 与 Mumble 之间的双向实时语音桥接，内置 AI 降噪和多人帧对齐混音。"
+    },
+    {
+      "repo": "eve-srp-calculator",
+      "track": "eve-infra",
+      "year": 2026,
+      "lang": "HTML",
+      "stars": 1,
+      "pushed": "2026-08-10",
+      "desc": "军团补损官算 SRP 用的计算器。"
+    }
+  ]
+}
