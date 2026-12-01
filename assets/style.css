@@ -1,6 +1,6 @@
 /* ==========================================================================
    MC5lan — 公司官网版
-   纸 · 墨 · 一枚印章红；手写 CSS，零依赖，零外部请求。
+   纸 · 墨 · 一枚印章红；手写 CSS，没有框架、没有打包、没有外部请求。
    版式参考国际比赛获奖企业站的结构：固定细导航 → 三段式首屏 → 通栏面板
    → 场景条 → 能力栅格 → 作品卡片 → 流程 → 数字 → 关于 → CTA → 四栏页脚。
    ========================================================================== */
@@ -263,12 +263,6 @@ i, em { font-style: normal; }
   background: var(--on); border-radius: 1px;
 }
 .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
-.brand-tag {
-  margin-left: 2px; padding: 2px 7px; border-radius: var(--pill);
-  border: 1px solid var(--line-2);
-  font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--muted);
-}
 
 .nav { display: none; margin-inline: auto; gap: 6px; }
 @media (min-width: 900px) { .nav { display: flex; } }
@@ -333,19 +327,6 @@ i, em { font-style: normal; }
 .hero-copy, .hero-visual { min-width: 0; }
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; }
-}
-
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-bottom: 22px; padding: 5px 12px 5px 8px;
-  border: 1px solid var(--line-2); border-radius: var(--pill);
-  font-size: 12.5px; color: var(--muted);
-  background: var(--surface);
-}
-.eyebrow .dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
 }
 
 /* 窄屏让标题自然流：硬换行会把「的机器，」这种短句单独甩成一行 */
@@ -473,30 +454,7 @@ i, em { font-style: normal; }
   color: var(--ok);
 }
 
-/* ---------- 07 reliefs（场景条）------------------------------------------- */
-.reliefs { border-block: 1px solid var(--line); background: var(--surface); }
-.reliefs-inner {
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  padding-block: 18px;
-}
-.reliefs-label {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--muted);
-  padding-right: 20px; border-right: 1px solid var(--line);
-}
-.reliefs ul {
-  display: flex; flex-wrap: wrap; gap: 10px 32px;
-  font-size: var(--fs-small); color: var(--ink);
-  opacity: .82;
-}
-.reliefs li { position: relative; padding-left: 18px; }
-.reliefs li::before {
-  content: ""; position: absolute; left: 0; top: 50%;
-  width: 6px; height: 6px; margin-top: -3px; border-radius: 1px;
-  background: var(--accent); opacity: .7;
-}
-
-/* ---------- 08 capability cards ------------------------------------------ */
+/* ---------- 07 能力栅格 --------------------------------------------------- */
 .cap {
   background: var(--bg);
   padding: clamp(24px, 3vw, 36px);
