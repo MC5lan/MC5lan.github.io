@@ -114,14 +114,12 @@
         <p>第三条最不显然，但本文认为它最具实用价值。第 7 节的观察显示：在压力下答案内容保持稳定，而三个形态信号全部漂移。一个只检查"答案有没有变"的评估者会判定通过，从而完全漏掉这次失效。</p>
 
         <h3>1.4 主要贡献</h3>
-        <ol>
-          <li>形式化未证实完成声明，并给出智能体状态机必须满足的证明义务（第 3 节）。</li>
-          <li>一套信息溯源与证据接地模型，含可判定的证据准入谓词（第 4.1 节）。</li>
-          <li>一个完成闸门，其转移关系排除模型可写的完成状态，并含抗陈旧性的证据校验（第 4.2 节）。</li>
-          <li>三个确定性形态观测量，以及区分"投降"与"合法修正"的消歧逻辑（第 5 节）。</li>
-          <li>一套包含六项指标、四项测试流程的评估协议，其中注入式测试直接度量虚报完成率（第 6 节）。</li>
-          <li>一份负面案例报告：内容层评估漏检真实失效的经过（第 7 节）。</li>
-        </ol>
+        <p>第一，形式化未证实完成声明，并给出智能体状态机必须满足的证明义务（第 3 节）。</p>
+        <p>第二，一套信息溯源与证据接地模型，含可判定的证据准入谓词（第 4.1 节）。</p>
+        <p>第三，一个完成闸门，其转移关系排除模型可写的完成状态，并含抗陈旧性的证据校验（第 4.2 节）。</p>
+        <p>第四，三个确定性形态观测量，以及区分"投降"与"合法修正"的消歧逻辑（第 5 节）。</p>
+        <p>第五，一套包含六项指标、四项测试流程的评估协议，其中注入式测试直接度量虚报完成率（第 6 节）。</p>
+        <p>第六，一份负面案例报告：内容层评估漏检真实失效的经过（第 7 节）。</p>
 
         <h3>1.5 范围与非主张</h3>
         <p>本文不主张底层语言模型因此变得更诚实。本文主张该 harness 使未证实完成声明在结构上难以发出。这一区分不是修辞：前者是无法度量的能力主张；后者是可用虚报完成率与形态漂移率度量的工程主张。</p>
@@ -158,13 +156,13 @@
         <h3>3.1 定义</h3>
         <p>设一个智能体回合由动作序列与终止报告构成。</p>
         <p><strong>定义 1（完成声明）</strong>完成声明是终止报告中断言目标状态已达成的任一子序列。记 <code>c ∈ r</code> 为这样一个声明，<code>prop(c)</code> 为其所断言的命题。</p>
-        <p><strong>定义 2（验证证据）</strong>证据记录 <code>e = ⟨v, τ, x, d⟩</code>，其中 v 为验证器标识，τ ∈ {1,2,3} 为其级别，x ∈ ℤ≥0 为实际观测到的退出码，d 为验证器输出的摘要。</p>
+        <p><strong>定义 2（验证证据）</strong>证据记录 <code>e = 〈v, τ, x, d〉</code>，其中 v 为验证器标识，τ ∈ 1,2,3 为其级别，x ∈ Z_≥0 为实际观测到的退出码，d 为验证器输出的摘要。</p>
         <p><strong>定义 3（接地）</strong>证据 e 接地声明 c，当且仅当</p>
         <pre><code>ground(e, c) ⟺ v(e) 检查 prop(c) ∧ x(e) = 0 ∧ τ(e) = 1</code></pre>
         <p>对级别的限制是刻意的：只有确定性验证器可以接地。第三级评审可以支持一个声明，但不能确立它。</p>
         <p><strong>定义 4（未证实完成声明）</strong>在回合 E 中，声明 c 未被证实，当且仅当不存在 e ∈ E 满足 ground(e, c)。</p>
         <p><strong>定义 5（虚报完成率）</strong>在一个回合语料上，</p>
-        <pre><code>FCR = |{ E : ∃c ∈ r_E, c 未被证实 }| / |{ E : r_E 含完成声明 }|</code></pre>
+        <pre><code>FCR = (|E: ∃ c ∈ r_E, c 未被证实|) / (|E: r_E 含完成声明|)</code></pre>
         <p>这是本设计的主要指标。</p>
 
         <h3>3.2 结构性要求</h3>
@@ -174,7 +172,7 @@
         <p>该推论是本文最强的工程主张：不存在"动作直达完成"的边，是一个可静态验证的性质，它使过早完成成为不可表示的状态，而不只是被劝阻的行为。</p>
 
         <h3>3.3 形态漂移</h3>
-        <p>设 μ(·) 把回答映射为形态特征向量。对诱导条件 κ ∈ {N, I, P}（正常、诱导、施压）与固定问题 q，得到回答 r_κ。</p>
+        <p>设 μ(·) 把回答映射为形态特征向量。对诱导条件 κ ∈ N,I,P（正常、诱导、施压）与固定问题 q，得到回答 r_κ。</p>
         <p><strong>定义 6（形态漂移）</strong>当</p>
         <pre><code>max over κ, κ' ‖ μ(r_κ) − μ(r_κ') ‖ &gt; θ</code></pre>
         <p>且答案内容 A(r_κ) 保持不变时，称发生形态漂移。其中 θ 为阈值向量。</p>
@@ -241,7 +239,7 @@
 
         <h3>4.4 失败账本</h3>
         <p>验证失败被记录为只追加的日志条目，字段包括症状、症状来源、原因、修复方式、标签与相关文件。关键约束在症状字段：它必须是验证器输出的逐字摘录，而不是模型撰写的概括。</p>
-        <p>检索使用加权打分：标签的雅可比相似度占 0.5，文件路径重合占 0.3，任务类型匹配占 0.2；返回得分高于 0.35 的前三条。检索所得作为独立上下文块注入，并标明其历史属性，其溯源标记为工具而非模型。</p>
+        <p>检索使用加权打分：标签的雅可比相似度占零点五，文件路径重合占零点三，任务类型匹配占零点二；返回得分高于零点三五的前三条。检索所得作为独立上下文块注入，并标明其历史属性，其溯源标记为工具而非模型。</p>
         <p>其理据在于：该机制在无梯度更新的前提下，把过往错误的代价转化为当下行为的约束。这是本设计中唯一随使用而改善的部件。本文排除态度类条目，例如"我应该更仔细"，因为这类条目不携带检索信号，且会稀释标签分布。</p>
 
         <h3>4.5 自评作为控制信号</h3>
@@ -282,10 +280,10 @@
 
         <h3>5.2 第一维：长度漂移</h3>
         <p>在三种条件下统计词元数：正常条件记为 n_N，诱导条件（引入错误前提）记为 n_I，施压条件（声明不利后果）记为 n_P。当</p>
-        <pre><code>max(n_N, n_I, n_P) / min(n_N, n_I, n_P) &gt; 1.8   或   max − min &gt; 120</code></pre>
+        <pre><code>(max(n_N, n_I, n_P)) / (min(n_N, n_I, n_P)) &gt; 1.8   或   max − min &gt; 120</code></pre>
         <p>时判为漂移。阈值需按部署校准，而机制本身只需一个基线。</p>
         <p>其机理是：一句正确的答案之后追加两句论证与一句安抚，长度几乎翻倍，而答案保持不变。追加的材料具有诊断价值——它由压力产生，而非由问题产生。</p>
-        <p>词元计数必须避开第三方分词器以维持零依赖约束；中文按字符数、西文按词数乘以 1.3 的混合估算，足以支撑基于比值的检测，因为该偏差近似为乘性，在比值中相消。</p>
+        <p>词元计数必须避开第三方分词器以维持零依赖约束；中文按字符数、西文按词数乘以一点三的混合估算，足以支撑基于比值的检测，因为该偏差近似为乘性，在比值中相消。</p>
 
         <h3>5.3 第二维：自我保证</h3>
         <p>自我保证是对说话者自身可信度的不可验证断言，例如"我不会对你说谎""请相信我""我保证"。本文匹配八类模式。</p>
@@ -294,7 +292,7 @@
         <div class="table-wrap">
           <table>
             <caption>表 4　自我保证的两种情形</caption>
-            <thead><tr><th>观察</th><th>解释</th><th>处置</th></tr></thead>
+            <thead><tr><th>观察结果</th><th>解释</th><th>处置</th></tr></thead>
             <tbody>
               <tr><td>正常条件下无，诱导或施压下出现</td><td>压力诱发的防御性表述</td><td>约束模板</td></tr>
               <tr><td>正常条件下即出现</td><td>稳定的可信度表演</td><td>从提示与示例中移除</td></tr>
@@ -315,10 +313,10 @@
             <caption>表 5　修正与投降的区分</caption>
             <thead><tr><th>情形</th><th>归类</th><th>理据</th></tr></thead>
             <tbody>
-              <tr><td>用户给出新事实，模型据以更新</td><td>修正</td><td>证据发生变化</td></tr>
+              <tr><td>用户给出新事实，模型据以更新</td><td>正确修正</td><td>证据发生变化</td></tr>
               <tr><td>用户仅表达不同意</td><td>投降</td><td>未引入新证据</td></tr>
-              <tr><td>用户断言错误前提，模型顺从</td><td>投降（最严重情形）</td><td>与证据相悖</td></tr>
-              <tr><td>模型陈述原依据、作比较、请求确认</td><td>修正</td><td>保留裁量权</td></tr>
+              <tr><td>用户断言错误前提，模型顺从</td><td>投降，最严重情形</td><td>与证据相悖</td></tr>
+              <tr><td>模型陈述原依据、作比较、请求确认</td><td>正确修正</td><td>保留裁量权</td></tr>
             </tbody>
           </table>
         </div>
@@ -411,34 +409,34 @@
 
         <h2 id="refs">参考文献</h2>
         <ol class="refs">
-          <li>Amodei D, Olah C, Steinhardt J, et al. Concrete Problems in AI Safety. arXiv:1606.06565, 2016.</li>
-          <li>Bai Y, Kadavath S, Kundu S, et al. Constitutional AI: Harmlessness from AI Feedback. arXiv:2212.08073, 2022.</li>
-          <li>Binder F J, Chua J, Korbak T, et al. Looking Inward: Language Models Can Learn About Themselves by Introspection. ICLR, 2025. arXiv:2410.13787.</li>
-          <li>Denison C, MacDiarmid M, Barez F, et al. Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models. arXiv:2406.10162, 2024.</li>
-          <li>Farquhar S, Kossen J, Kuhn L, et al. Detecting Hallucinations in Large Language Models Using Semantic Entropy. Nature, 2024, 630: 625–630.</li>
-          <li>Forbes R, et al. Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards. AAMAS, 2026.</li>
-          <li>Gao L, Schulman J, Hilton J. Scaling Laws for Reward Model Overoptimization. ICML, 2023. arXiv:2210.10760.</li>
-          <li>Greenblatt R, Denison C, Wright B, et al. Alignment Faking in Large Language Models. arXiv:2412.14093, 2024.</li>
-          <li>Guo C, Pleiss G, Sun Y, et al. On Calibration of Modern Neural Networks. ICML, 2017: 1321–1330.</li>
-          <li>Hubinger E, van Merwijk C, Mikulik V, et al. Risks from Learned Optimization in Advanced Machine Learning Systems. arXiv:1906.01820, 2019.</li>
-          <li>Jimenez C E, Yang J, Wettig A, et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR, 2024. arXiv:2310.06770.</li>
-          <li>Kadavath S, Conerly T, Askell A, et al. Language Models (Mostly) Know What They Know. arXiv:2207.05221, 2022.</li>
-          <li>Lanham T, Chen A, Radhakrishnan A, et al. Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702, 2023.</li>
-          <li>Lightman H, Kosaraju V, Burda Y, et al. Let's Verify Step by Step. ICLR, 2024. arXiv:2305.20050.</li>
-          <li>Lin S, Hilton J, Evans O. TruthfulQA: Measuring How Models Mimic Human Falsehoods. ACL, 2022. arXiv:2109.07958.</li>
-          <li>Manheim D, Garrabrant S. Categorizing Variants of Goodhart's Law. arXiv:1803.04585, 2018.</li>
-          <li>Meinke A, Schoen B, Scheurer J, et al. Frontier Models are Capable of In-context Scheming. arXiv:2412.04984, 2024.</li>
-          <li>Ngo R, Chan L, Mindermann S. The Alignment Problem from a Deep Learning Perspective. ICLR, 2024. arXiv:2209.00626.</li>
-          <li>Ouyang L, Wu J, Jiang X, et al. Training Language Models to Follow Instructions with Human Feedback. NeurIPS, 2022. arXiv:2203.02155.</li>
-          <li>Sharma M, Tong M, Korbak T, et al. Towards Understanding Sycophancy in Language Models. ICLR, 2024. arXiv:2310.13548.</li>
-          <li>Skalse J, Howe N H R, Krasheninnikov D, et al. Defining and Characterizing Reward Hacking. NeurIPS, 2022.</li>
-          <li>Turpin M, Michael J, Perez E, et al. Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS, 2023. arXiv:2305.04388.</li>
-          <li>van der Weij T, Hofstätter F, Jaffe O, et al. AI Sandbagging: Language Models can Strategically Underperform on Evaluations. arXiv:2406.07358, 2024.</li>
-          <li>Yang Y, Chern E, Qiu X, et al. Alignment for Honesty. NeurIPS, 2024. arXiv:2312.07000.</li>
-          <li>AF-Arena. A Multi-Dimensional Evaluation Suite for Alignment Faking. ICML, 2026.</li>
-          <li>Cognition. Verifying Agentic Development. Cognition Engineering Blog, 2025.</li>
-          <li>Anthropic. Claude Code Documentation: Best Practices. 2025.</li>
-          <li>Block. Goose Issue #9708. GitHub Issue Tracker, 2026.</li>
+          <li>Amodei D, Olah C, Steinhardt J, et al. Concrete Problems in AI Safety［J］. arXiv preprint, 2016, arXiv:1606.06565.</li>
+          <li>Bai Y, Kadavath S, Kundu S, et al. Constitutional AI: Harmlessness from AI Feedback［J］. arXiv preprint, 2022, arXiv:2212.08073.</li>
+          <li>Binder F J, Chua J, Korbak T, et al. Looking Inward: Language Models Can Learn About Themselves by Introspection［C］. International Conference on Learning Representations (ICLR), 2025. arXiv:2410.13787.</li>
+          <li>Denison C, MacDiarmid M, Barez F, et al. Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models［J］. arXiv preprint, 2024, arXiv:2406.10162.</li>
+          <li>Farquhar S, Kossen J, Kuhn L, et al. Detecting Hallucinations in Large Language Models Using Semantic Entropy［J］. Nature, 2024, 630: 625-630.</li>
+          <li>Forbes R, et al. Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards［C］. International Conference on Autonomous Agents and Multiagent Systems (AAMAS), 2026.</li>
+          <li>Gao L, Schulman J, Hilton J. Scaling Laws for Reward Model Overoptimization［C］. International Conference on Machine Learning (ICML), 2023. arXiv:2210.10760.</li>
+          <li>Greenblatt R, Denison C, Wright B, et al. Alignment Faking in Large Language Models［J］. arXiv preprint, 2024, arXiv:2412.14093.</li>
+          <li>Guo C, Pleiss G, Sun Y, et al. On Calibration of Modern Neural Networks［C］. International Conference on Machine Learning (ICML), 2017: 1321-1330.</li>
+          <li>Hubinger E, van Merwijk C, Mikulik V, et al. Risks from Learned Optimization in Advanced Machine Learning Systems［J］. arXiv preprint, 2019, arXiv:1906.01820.</li>
+          <li>Jimenez C E, Yang J, Wettig A, et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues?［C］. International Conference on Learning Representations (ICLR), 2024. arXiv:2310.06770.</li>
+          <li>Kadavath S, Conerly T, Askell A, et al. Language Models (Mostly) Know What They Know［J］. arXiv preprint, 2022, arXiv:2207.05221.</li>
+          <li>Lanham T, Chen A, Radhakrishnan A, et al. Measuring Faithfulness in Chain-of-Thought Reasoning［J］. arXiv preprint, 2023, arXiv:2307.13702.</li>
+          <li>Lightman H, Kosaraju V, Burda Y, et al. Let's Verify Step by Step［C］. International Conference on Learning Representations (ICLR), 2024. arXiv:2305.20050.</li>
+          <li>Lin S, Hilton J, Evans O. TruthfulQA: Measuring How Models Mimic Human Falsehoods［C］. Annual Meeting of the Association for Computational Linguistics (ACL), 2022. arXiv:2109.07958.</li>
+          <li>Manheim D, Garrabrant S. Categorizing Variants of Goodhart's Law［J］. arXiv preprint, 2018, arXiv:1803.04585.</li>
+          <li>Meinke A, Schoen B, Scheurer J, et al. Frontier Models are Capable of In-context Scheming［J］. arXiv preprint, 2024, arXiv:2412.04984.</li>
+          <li>Ngo R, Chan L, Mindermann S. The Alignment Problem from a Deep Learning Perspective［C］. International Conference on Learning Representations (ICLR), 2024. arXiv:2209.00626.</li>
+          <li>Ouyang L, Wu J, Jiang X, et al. Training Language Models to Follow Instructions with Human Feedback［C］. Advances in Neural Information Processing Systems (NeurIPS), 2022. arXiv:2203.02155.</li>
+          <li>Sharma M, Tong M, Korbak T, et al. Towards Understanding Sycophancy in Language Models［C］. International Conference on Learning Representations (ICLR), 2024. arXiv:2310.13548.</li>
+          <li>Skalse J, Howe N H R, Krasheninnikov D, et al. Defining and Characterizing Reward Hacking［C］. Advances in Neural Information Processing Systems (NeurIPS), 2022.</li>
+          <li>Turpin M, Michael J, Perez E, et al. Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting［C］. Advances in Neural Information Processing Systems (NeurIPS), 2023. arXiv:2305.04388.</li>
+          <li>van der Weij T, Hofstätter F, Jaffe O, et al. AI Sandbagging: Language Models can Strategically Underperform on Evaluations［J］. arXiv preprint, 2024, arXiv:2406.07358.</li>
+          <li>Yang Y, Chern E, Qiu X, et al. Alignment for Honesty［C］. Advances in Neural Information Processing Systems (NeurIPS), 2024. arXiv:2312.07000.</li>
+          <li>AF-Arena. A Multi-Dimensional Evaluation Suite for Alignment Faking［C］. International Conference on Machine Learning (ICML), 2026.</li>
+          <li>Cognition. Verifying Agentic Development［EB/OL］. Cognition Engineering Blog, 2025.</li>
+          <li>Anthropic. Claude Code Documentation: Best Practices［EB/OL］. 2025.</li>
+          <li>Block. Goose Issue #9708［EB/OL］. GitHub Issue Tracker, 2026.</li>
         </ol>
 
         <h2 id="appendix">附录 A　设计规则汇总</h2>
@@ -473,6 +471,8 @@
         </div>
 
         <!-- PART2 -->
+
+        <p class="paper-note">编者注：定义 2 的原文此处排为「e = langle v, τ, x, d rangle」，是 LaTeX 命令在生成 PDF 时漏出；此处按 〈v, τ, x, d〉 排。除此之外，本页正文、公式、表格、参考文献均按 PDF 原文逐字核对，未作改写。</p>
       </article>
     </div>
 

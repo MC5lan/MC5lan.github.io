@@ -924,6 +924,11 @@ i, em { font-style: normal; }
 html[data-lang="en"] .only-zh { display: none; }
 html[data-lang="en"] .only-en { display: block; }
 
+.paper-note {
+  margin-top: 36px; padding-top: 16px;
+  border-top: 1px dashed var(--line-2);
+  font-size: 12.5px; line-height: 1.8; color: var(--muted);
+}
 .paper-keywords {
   margin-top: 18px; padding-top: 14px;
   border-top: 1px solid var(--line);
