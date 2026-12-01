@@ -6,35 +6,40 @@
 <title>404 — MC5lan</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="brand" href="./">MC5lan</a>
-    <nav class="nav" aria-label="主导航">
-      <a href="./#work">工作</a>
-      <a href="./#fail">失败</a>
-      <a href="./#method">方法</a>
-      <a href="./#contact">联系</a>
-    </nav>
-  </div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head is-solid">
+  <a class="brand" href="./">MC5lan</a>
+  <nav class="nav" aria-label="主导航">
+    <a href="./#work">工作</a>
+    <a href="./#fail">失败</a>
+    <a href="./#method">方法</a>
+    <a href="./#contact">联系</a>
+  </nav>
 </header>
 
-<main class="wrap hero">
-  <p class="kicker">404 · 页面不存在</p>
-  <h1>这页纸<br>掉出档案盒了。</h1>
-  <p class="lede">地址可能敲错，也可能这个页面从来没被写出来。</p>
-  <ul class="contact-list" style="margin-left:0">
-    <li><a href="./">回首页</a></li>
-    <li><a href="https://github.com/MC5lan">GitHub<span class="dim">/ MC5lan</span></a></li>
-  </ul>
+<main class="hero" style="min-height:100svh">
+  <div class="wrap">
+    <p class="mono dim" style="margin-bottom:24px">错误 / 404</p>
+    <h1 class="hero-title" style="margin-bottom:24px">这页纸<br>掉出档案盒了。</h1>
+    <p class="hero-lede" style="margin-bottom:48px">地址可能敲错，也可能这个页面从来没被写出来。</p>
+    <a class="mail" style="font-size:clamp(20px,4vw,40px)" href="./">回首页</a>
+  </div>
 </main>
 
-<footer class="site-foot wrap">
-  <span>© 2026 MC5lan</span>
-  <span>404</span>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 MC5lan</span>
+    <span>404</span>
+  </div>
 </footer>
+
 </body>
 </html>

@@ -2,13 +2,13 @@
 /**
  * 站点构建器 —— 零依赖，只用 Node 内置模块。
  *
- *   node scripts/build.mjs          用 data/projects.json 重新渲染「工作」区
+ *   node scripts/build.mjs          用 data/projects.json 重新渲染项目列表
  *   node scripts/build.mjs --sync   先去 GitHub 拉一次星数、语言和推送时间，再渲染
  *
  * 渲染结果写回 index.html 里 <!-- projects:start --> 与 <!-- projects:end --> 之间，
  * 产物是纯静态 HTML，不需要任何运行时。
  *
- * 想用 token 提高速率上限：GITHUB_TOKEN=ghp_xxx node scripts/build.mjs --sync
+ * 提高 API 速率上限：GITHUB_TOKEN=ghp_xxx node scripts/build.mjs --sync
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,8 +22,6 @@ const PAGE = join(ROOT, 'index.html');
 const OWNER = 'MC5lan';
 const START = '<!-- projects:start -->';
 const END = '<!-- projects:end -->';
-
-/** 推送时间在这么多天以内算「活跃」 */
 const ACTIVE_DAYS = 60;
 
 const esc = (s) =>
@@ -32,48 +30,34 @@ const esc = (s) =>
   ));
 
 const daysSince = (iso) => Math.floor((Date.now() - Date.parse(iso)) / 86_400_000);
-
-const statusLabel = (pushed) => (daysSince(pushed) <= ACTIVE_DAYS ? '活跃' : '停更');
+const statusOf = (pushed) => (daysSince(pushed) <= ACTIVE_DAYS ? '活跃' : '停更');
 
 /* ---------- 渲染 ---------------------------------------------------------- */
 
-function renderEntry(p) {
+const pad = (n) => String(n).padStart(2, '0');
+
+function renderRow(p, i) {
   const year = p.year ?? new Date(p.pushed).getFullYear();
-  const tags = [p.lang, `★ ${p.stars}`, statusLabel(p.pushed)]
-    .filter(Boolean)
-    .map((t) => `<span>${esc(t)}</span>`)
-    .join('');
+  const status = statusOf(p.pushed);
+  const peek = `${esc(String(p.lang).toUpperCase())}<br>★ ${esc(p.stars)} · ${esc(year)}<br>${esc(status)}`;
 
-  return `          <li class="entry">
-            <span class="year">${esc(year)}</span>
-            <div class="entry-body">
-              <h4 class="entry-title"><a href="https://github.com/${OWNER}/${esc(p.repo)}">${esc(p.repo)}</a></h4>
-              <p class="entry-desc">${esc(p.desc)}</p>
-              <p class="entry-tags">${tags}</p>
-            </div>
-          </li>`;
-}
-
-function renderTrack(track, projects) {
-  const items = projects.filter((p) => p.track === track.id);
-  if (!items.length) return '';
-
-  return `      <div class="track">
-        <div class="track-head">
-          <h3>${esc(track.title)}</h3>
-          <p>${esc(track.note)}</p>
-        </div>
-        <ol class="entries">
-${items.map(renderEntry).join('\n')}
-        </ol>
-      </div>`;
+  return `        <li class="reveal">
+          <a class="work-row" href="https://github.com/${OWNER}/${esc(p.repo)}"
+             data-peek="${peek}">
+            <span class="work-idx">${pad(i + 1)}</span>
+            <span class="work-main">
+              <span class="work-title">${esc(p.repo)}</span>
+              <span class="work-desc">${esc(p.desc)}</span>
+            </span>
+            <span class="work-meta"><span>${esc(p.lang)}</span><span>${esc(year)}</span></span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>`;
 }
 
 function render(data) {
-  return data.tracks
-    .map((t) => renderTrack(t, data.projects))
-    .filter(Boolean)
-    .join('\n\n');
+  const rows = data.projects.map(renderRow).join('\n\n');
+  return `      <ol class="work">\n\n${rows}\n\n      </ol>`;
 }
 
 /* ---------- 从 GitHub 同步 ------------------------------------------------- */
@@ -131,4 +115,4 @@ const block = `${START}\n${render(data)}\n      ${END}`;
 const next = html.slice(0, from) + block + html.slice(to + END.length);
 
 writeFileSync(PAGE, next, 'utf8');
-console.log(`已渲染 ${data.projects.length} 个项目 / ${data.tracks.length} 条线 → index.html`);
+console.log(`已渲染 ${data.projects.length} 个项目 → index.html`);
