@@ -23,7 +23,7 @@
       'hero.lede': '我是 MC5lan，一个人写东西。做的是那种没人愿意接的软件：跑在 Windows 7 上、只认一个 exe、断网也能干活。不是怀旧，是那些机器上面真的还有人每天在用它干活——系统没人维护了，活还在。',
       'hero.cta1': '看东西',
       'hero.meta1k': '公开仓库',
-      'hero.meta1v': '7 个',
+      'hero.meta1u': '个',
       'hero.meta2k': '平时在写',
       'hero.meta3k': '最近提交',
 
@@ -142,7 +142,7 @@
       'hero.lede': "I'm MC5lan, working alone. I build the kind of software nobody else wants to touch: runs on Windows 7, ships as a single exe, works with the network unplugged. That's not nostalgia — those machines are still doing real work every day. The OS lost its support; the work didn't.",
       'hero.cta1': 'See the work',
       'hero.meta1k': 'Public repos',
-      'hero.meta1v': '7',
+      'hero.meta1u': 'repos',
       'hero.meta2k': 'Mostly writing',
       'hero.meta3k': 'Last commit',
 

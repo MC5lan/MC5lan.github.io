@@ -1,0 +1,48 @@
+name: sync-projects
+
+# 每天拉一次仓库数据；也可以手动触发
+on:
+  schedule:
+    - cron: '17 3 * * *'      # UTC 03:17 = 北京时间 11:17
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build.mjs'
+      - 'data/projects.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    # 机器人自己推的提交不再触发，避免来回循环
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 从 GitHub 同步仓库数据并重新渲染
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build.mjs --sync
+
+      - name: 有变化就提交
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "没有变化，跳过"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: 同步仓库数据 $(date -u +%Y-%m-%d)"
+          git push

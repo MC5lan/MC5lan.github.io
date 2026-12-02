@@ -93,9 +93,9 @@
         </div>
 
         <dl class="hero-meta">
-          <div><dt data-i18n="hero.meta1k">公开仓库</dt><dd data-i18n="hero.meta1v">7 个</dd></div>
+          <div><dt data-i18n="hero.meta1k">公开仓库</dt><dd><span data-repo-total>7</span> <span data-i18n="hero.meta1u">个</span></dd></div>
           <div><dt data-i18n="hero.meta2k">平时在写</dt><dd>Go · C# · Python</dd></div>
-          <div><dt data-i18n="hero.meta3k">最近提交</dt><dd>2026-12-01</dd></div>
+          <div><dt data-i18n="hero.meta3k">最近提交</dt><dd><span data-last-push>2026-12-02</span></dd></div>
         </dl>
       </div>
 
@@ -199,12 +199,14 @@
   </section>
 
   <!-- 03 全部项目 ------------------------------------------------------------>
+  <!-- 03 全部项目 ------------------------------------------------------------>
   <section class="sec sec--index" id="index">
     <div class="shell">
+      <!-- projects:start -->
       <header class="sec-head sec-head--row reveal">
         <div>
           <p class="sec-kicker" data-i18n="idx.kicker">项目 / Index</p>
-          <h2 class="sec-title" data-i18n="idx.title">六个仓库，五个还能用，一个是坟。</h2>
+          <h2 class="sec-title" data-zh="六个仓库，五个还能用，一个是坟。" data-en="6 repos. 5 still work. 1 buried.">六个仓库，五个还能用，一个是坟。</h2>
           <p class="sec-lead" data-i18n="idx.lead">写坏的也留着。删掉就当没发生过。</p>
         </div>
         <a class="btn btn--ghost btn--sm" href="https://github.com/MC5lan" rel="noopener">
@@ -213,100 +215,101 @@
         </a>
       </header>
 
-      <!-- projects:start -->
       <ol class="index">
-        <li class="index-row">
-          <a href="https://github.com/MC5lan/WIN7Harness" rel="noopener">
-            <span class="index-no">01</span>
-            <span class="index-main">
-              <span class="index-name">WIN7Harness</span>
-              <span class="index-note" data-zh="Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。" data-en="A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work.">Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。</span>
-            </span>
-            <span class="index-meta">
-              <span class="index-lang">Go</span>
-              <span class="index-year">2026</span>
-              <span class="index-state is-live" data-i18n="state.live">在跑</span>
-            </span>
-            <span class="index-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="index-row">
-          <a href="https://github.com/MC5lan/HonestBoy-CLI" rel="noopener">
-            <span class="index-no">02</span>
-            <span class="index-main">
-              <span class="index-name">HonestBoy-CLI</span>
-              <span class="index-note" data-zh="会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。" data-en="Reads and writes code, runs builds and tests — but only verifier evidence the Gate accepts may mark a turn done. Claiming completion is not completion.">会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。</span>
-            </span>
-            <span class="index-meta">
-              <span class="index-lang">Go</span>
-              <span class="index-year">2026</span>
-              <span class="index-state is-live" data-i18n="state.live">在跑</span>
-            </span>
-            <span class="index-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="index-row">
-          <a href="https://github.com/MC5lan/restoria" rel="noopener">
-            <span class="index-no">03</span>
-            <span class="index-main">
-              <span class="index-name">restoria</span>
-              <span class="index-note" data-zh="装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。" data-en="Flat scans of bound archives, restored offline into upright A4 pages. The original file is untouched, byte for byte — only the copy changes.">装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。</span>
-            </span>
-            <span class="index-meta">
-              <span class="index-lang">C#</span>
-              <span class="index-year">2026</span>
-              <span class="index-state is-live" data-i18n="state.live">在跑</span>
-            </span>
-            <span class="index-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="index-row">
-          <a href="https://github.com/MC5lan/eve-kook-mumble-bridge" rel="noopener">
-            <span class="index-no">04</span>
-            <span class="index-main">
-              <span class="index-name">eve-kook-mumble-bridge</span>
-              <span class="index-note" data-zh="KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。" data-en="A two-way voice bridge between KOOK and Mumble, with AI denoise and multi-person frame-aligned mixing — the thing that keeps one open mic from blowing up the whole channel.">KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。</span>
-            </span>
-            <span class="index-meta">
-              <span class="index-lang">JavaScript</span>
-              <span class="index-year">2026</span>
-              <span class="index-state" data-i18n="state.stopped">停了</span>
-            </span>
-            <span class="index-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="index-row">
-          <a href="https://github.com/MC5lan/eve-srp-calculator" rel="noopener">
-            <span class="index-no">05</span>
-            <span class="index-main">
-              <span class="index-name">eve-srp-calculator</span>
-              <span class="index-note" data-zh="军团补损官算 SRP 用的计算器。一艘船炸了，赔多少、谁签的字，一页算清。" data-en="A calculator for the corp&#39;s reimbursement officer. A ship dies; how much is paid, and who signed off — one page.">军团补损官算 SRP 用的计算器。一艘船炸了，赔多少、谁签的字，一页算清。</span>
-            </span>
-            <span class="index-meta">
-              <span class="index-lang">HTML</span>
-              <span class="index-year">2026</span>
-              <span class="index-state" data-i18n="state.stopped">停了</span>
-            </span>
-            <span class="index-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="index-row">
-          <a href="https://github.com/MC5lan/EVEonline-LLM" rel="noopener">
-            <span class="index-no">06</span>
-            <span class="index-main">
-              <span class="index-name">EVEonline-LLM<span class="index-badge" data-i18n="badge.fail">失败</span></span>
-              <span class="index-note" data-zh="拿 4 GB 显存从零训 35M 参数的中文模型，验证「小模型 + 护栏」这条路能不能走通。结论：走不通。过程留着，给下一个想试的人。" data-en="Trained a 35M-parameter Chinese model from scratch on 4 GB of VRAM to test the “small model + guardrails” path. Conclusion: it does not work. Keeping the process for whoever tries next.">拿 4 GB 显存从零训 35M 参数的中文模型，验证「小模型 + 护栏」这条路能不能走通。结论：走不通。过程留着，给下一个想试的人。</span>
-            </span>
-            <span class="index-meta">
-              <span class="index-lang">Python</span>
-              <span class="index-year">2026</span>
-              <span class="index-state is-fail" data-i18n="state.fail">坟</span>
-            </span>
-            <span class="index-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
+          <li class="index-row">
+            <a href="https://github.com/MC5lan/WIN7Harness" rel="noopener">
+              <span class="index-no">01</span>
+              <span class="index-main">
+                <span class="index-name">WIN7Harness</span>
+                <span class="index-note" data-zh="Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。" data-en="A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work.">Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。</span>
+              </span>
+              <span class="index-meta">
+                <span class="index-lang">Go</span>
+                <span class="index-year">2026</span>
+                <span class="index-state is-live" data-i18n="state.live">在跑</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="index-row">
+            <a href="https://github.com/MC5lan/HonestBoy-CLI" rel="noopener">
+              <span class="index-no">02</span>
+              <span class="index-main">
+                <span class="index-name">HonestBoy-CLI</span>
+                <span class="index-note" data-zh="会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。" data-en="Reads and writes code, runs builds and tests — but only verifier evidence the Gate accepts may mark a turn done. Claiming completion is not completion.">会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。</span>
+              </span>
+              <span class="index-meta">
+                <span class="index-lang">Go</span>
+                <span class="index-year">2026</span>
+                <span class="index-state is-live" data-i18n="state.live">在跑</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="index-row">
+            <a href="https://github.com/MC5lan/restoria" rel="noopener">
+              <span class="index-no">03</span>
+              <span class="index-main">
+                <span class="index-name">restoria</span>
+                <span class="index-note" data-zh="装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。" data-en="Flat scans of bound archives, restored offline into upright A4 pages. The original file is untouched, byte for byte — only the copy changes.">装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。</span>
+              </span>
+              <span class="index-meta">
+                <span class="index-lang">C#</span>
+                <span class="index-year">2026</span>
+                <span class="index-state is-live" data-i18n="state.live">在跑</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="index-row">
+            <a href="https://github.com/MC5lan/eve-srp-calculator" rel="noopener">
+              <span class="index-no">04</span>
+              <span class="index-main">
+                <span class="index-name">eve-srp-calculator</span>
+                <span class="index-note" data-zh="军团补损官算 SRP 用的计算器。一艘船炸了，赔多少、谁签的字，一页算清。" data-en="A calculator for the corp&#39;s reimbursement officer. A ship dies; how much is paid, and who signed off — one page.">军团补损官算 SRP 用的计算器。一艘船炸了，赔多少、谁签的字，一页算清。</span>
+              </span>
+              <span class="index-meta">
+                <span class="index-lang">HTML</span>
+                <span class="index-year">2026</span>
+                <span class="index-state" data-i18n="state.stopped">停了</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="index-row">
+            <a href="https://github.com/MC5lan/eve-kook-mumble-bridge" rel="noopener">
+              <span class="index-no">05</span>
+              <span class="index-main">
+                <span class="index-name">eve-kook-mumble-bridge</span>
+                <span class="index-note" data-zh="KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。" data-en="A two-way voice bridge between KOOK and Mumble, with AI denoise and multi-person frame-aligned mixing — the thing that keeps one open mic from blowing up the whole channel.">KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。</span>
+              </span>
+              <span class="index-meta">
+                <span class="index-lang">JavaScript</span>
+                <span class="index-year">2026</span>
+                <span class="index-state" data-i18n="state.stopped">停了</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="index-row">
+            <a href="https://github.com/MC5lan/EVEonline-LLM" rel="noopener">
+              <span class="index-no">06</span>
+              <span class="index-main">
+                <span class="index-name">EVEonline-LLM<span class="index-badge" data-i18n="badge.fail">失败</span></span>
+                <span class="index-note" data-zh="拿 4 GB 显存从零训 35M 参数的中文模型，验证「小模型 + 护栏」这条路能不能走通。结论：走不通。过程留着，给下一个想试的人。" data-en="Trained a 35M-parameter Chinese model from scratch on 4 GB of VRAM to test the “small model + guardrails” path. Conclusion: it does not work. Keeping the process for whoever tries next.">拿 4 GB 显存从零训 35M 参数的中文模型，验证「小模型 + 护栏」这条路能不能走通。结论：走不通。过程留着，给下一个想试的人。</span>
+              </span>
+              <span class="index-meta">
+                <span class="index-lang">Python</span>
+                <span class="index-year">2026</span>
+                <span class="index-state is-fail" data-i18n="state.fail">坟</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
       </ol>
       <!-- projects:end -->
+    </div>
+  </section>
     </div>
   </section>
 

@@ -1,95 +1,69 @@
 {
   "owner": "MC5lan",
-  "tracks": [
-    {
-      "id": "legacy-ai",
-      "title": "老机器上的 AI",
-      "note": "没人再发补丁的系统，也还有人要干活。"
-    },
-    {
-      "id": "local-docs",
-      "title": "本地优先的文档工具",
-      "note": "扫描件、装订孔、红章——原件一个字节不动，副本要能归档。"
-    },
-    {
-      "id": "eve-infra",
-      "title": "EVE 军团基建",
-      "note": "给一群人一起玩用的东西，坏一次就有人半夜在语音里骂。"
-    }
+  "exclude": [
+    "MC5lan.github.io"
   ],
+  "includeForks": [],
   "projects": [
     {
       "repo": "WIN7Harness",
-      "track": "legacy-ai",
       "year": 2026,
       "lang": "Go",
       "stars": 5,
-      "pushed": "2026-12-01",
-      "bg": "#2233E6",
-      "fg": "#F6F4EF",
+      "pushed": "2026-12-02",
       "desc": "Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。",
       "desc_en": "A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work."
     },
     {
       "repo": "HonestBoy-CLI",
-      "track": "legacy-ai",
       "year": 2026,
       "lang": "Go",
       "stars": 1,
       "pushed": "2026-11-28",
-      "bg": "#E01E84",
-      "fg": "#F6F4EF",
       "desc": "会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。",
       "desc_en": "Reads and writes code, runs builds and tests — but only verifier evidence the Gate accepts may mark a turn done. Claiming completion is not completion."
     },
     {
       "repo": "restoria",
-      "track": "local-docs",
       "year": 2026,
       "lang": "C#",
       "stars": 1,
       "pushed": "2026-11-24",
-      "bg": "#E2372A",
-      "fg": "#F6F4EF",
       "desc": "装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。",
       "desc_en": "Flat scans of bound archives, restored offline into upright A4 pages. The original file is untouched, byte for byte — only the copy changes."
     },
     {
-      "repo": "eve-kook-mumble-bridge",
-      "track": "eve-infra",
-      "year": 2026,
-      "lang": "JavaScript",
-      "stars": 1,
-      "pushed": "2026-08-09",
-      "bg": "#0E7C5A",
-      "fg": "#F6F4EF",
-      "desc": "KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。",
-      "desc_en": "A two-way voice bridge between KOOK and Mumble, with AI denoise and multi-person frame-aligned mixing — the thing that keeps one open mic from blowing up the whole channel."
-    },
-    {
       "repo": "eve-srp-calculator",
-      "track": "eve-infra",
       "year": 2026,
       "lang": "HTML",
       "stars": 1,
       "pushed": "2026-08-10",
-      "bg": "#F5C518",
-      "fg": "#12110F",
       "desc": "军团补损官算 SRP 用的计算器。一艘船炸了，赔多少、谁签的字，一页算清。",
       "desc_en": "A calculator for the corp's reimbursement officer. A ship dies; how much is paid, and who signed off — one page."
     },
     {
+      "repo": "eve-kook-mumble-bridge",
+      "year": 2026,
+      "lang": "JavaScript",
+      "stars": 1,
+      "pushed": "2026-08-09",
+      "desc": "KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。",
+      "desc_en": "A two-way voice bridge between KOOK and Mumble, with AI denoise and multi-person frame-aligned mixing — the thing that keeps one open mic from blowing up the whole channel."
+    },
+    {
       "repo": "EVEonline-LLM",
-      "track": "legacy-ai",
       "year": 2026,
       "lang": "Python",
       "stars": 0,
-      "pushed": "2026-05-18",
-      "status": "失败",
-      "bg": "#6C3BE8",
-      "fg": "#F6F4EF",
+      "pushed": "2026-11-02",
       "desc": "拿 4 GB 显存从零训 35M 参数的中文模型，验证「小模型 + 护栏」这条路能不能走通。结论：走不通。过程留着，给下一个想试的人。",
-      "desc_en": "Trained a 35M-parameter Chinese model from scratch on 4 GB of VRAM to test the “small model + guardrails” path. Conclusion: it does not work. Keeping the process for whoever tries next."
+      "desc_en": "Trained a 35M-parameter Chinese model from scratch on 4 GB of VRAM to test the “small model + guardrails” path. Conclusion: it does not work. Keeping the process for whoever tries next.",
+      "status": "失败"
     }
-  ]
+  ],
+  "stats": {
+    "publicRepos": 7,
+    "lastPush": "2026-12-02",
+    "updatedAt": "2026-12-02"
+  }
 }
