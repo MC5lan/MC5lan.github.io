@@ -87,6 +87,12 @@ node scripts/build.mjs --sync   # 先拉一遍 GitHub，再渲染
 
 新仓库第一次同步后会自动进来，但只有中文描述（取 GitHub 上的 Description）；跑一次同步会打印 `! xxx: 缺 desc_en` 提醒你补英文。**不写中文描述的仓库，网站会显示 GitHub 上那段描述。**
 
+描述跟着谁走，由你自己决定：
+
+- 你在 `data/projects.json` 写了 `desc` / `desc_en` —— 那是你的文案，同步永远不覆盖。
+- 删掉 `desc` / `desc_en` —— 下次同步自动用 GitHub 的描述，并且**持续跟着它变**（仓库描述改一个字，网站跟着改）。GitHub 的描述如果是「中文 / English」这么写的，会被自动拆成中英两条，卡片上只取第一句。
+- 想让全部仓库都强制改回跟 GitHub 走：`node --use-system-ca scripts/build.mjs --sync --follow-github`。之后你再手写，就会重新变成「你的文案」。`
+
 本机跑 `--sync` 如果报 `unable to verify the first certificate`（公司/系统代理换了证书），加 `--use-system-ca`：
 
 ```bash

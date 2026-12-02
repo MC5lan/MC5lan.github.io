@@ -12,7 +12,9 @@
       "stars": 5,
       "pushed": "2026-12-02",
       "desc": "Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。",
-      "desc_en": "A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work."
+      "desc_synced": "Windows 7 SP1 上的本地 AI 编程智能体。静态 Go 核心 + 随包 WebView2 Fixed 109；完整包约 0.7 GB，无需系统 Evergreen。",
+      "desc_en": "A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work.",
+      "desc_en_synced": "Local AI coding agent for Windows 7 SP1 · Go core · bundled WebView2 Fixed 109 · Apache-2.0"
     },
     {
       "repo": "HonestBoy-CLI",
@@ -21,7 +23,9 @@
       "stars": 1,
       "pushed": "2026-11-28",
       "desc": "会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。",
-      "desc_en": "Reads and writes code, runs builds and tests — but only verifier evidence the Gate accepts may mark a turn done. Claiming completion is not completion."
+      "desc_synced": "一个本地 AI 编程智能体 CLI。它在工作区里读写代码、执行命令、跑构建与测试…",
+      "desc_en": "Reads and writes code, runs builds and tests — but only verifier evidence the Gate accepts may mark a turn done. Claiming completion is not completion.",
+      "desc_en_synced": ""
     },
     {
       "repo": "restoria",
@@ -30,7 +34,9 @@
       "stars": 1,
       "pushed": "2026-11-24",
       "desc": "装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。",
-      "desc_en": "Flat scans of bound archives, restored offline into upright A4 pages. The original file is untouched, byte for byte — only the copy changes."
+      "desc_synced": "把一摞装订档案的平面扫描件，离线变成方向端正、干净、标准 A4 的归档页——Windows 7 也能跑。",
+      "desc_en": "Flat scans of bound archives, restored offline into upright A4 pages. The original file is untouched, byte for byte — only the copy changes.",
+      "desc_en_synced": ""
     },
     {
       "repo": "eve-srp-calculator",
@@ -39,7 +45,9 @@
       "stars": 1,
       "pushed": "2026-08-10",
       "desc": "军团补损官算 SRP 用的计算器。一艘船炸了，赔多少、谁签的字，一页算清。",
-      "desc_en": "A calculator for the corp's reimbursement officer. A ship dies; how much is paid, and who signed off — one page."
+      "desc_synced": "专门用于EVEonline的军团补损官使用的工具",
+      "desc_en": "A calculator for the corp's reimbursement officer. A ship dies; how much is paid, and who signed off — one page.",
+      "desc_en_synced": ""
     },
     {
       "repo": "eve-kook-mumble-bridge",
@@ -48,7 +56,9 @@
       "stars": 1,
       "pushed": "2026-08-09",
       "desc": "KOOK 与 Mumble 之间的双向语音桥。带 AI 降噪和多人帧对齐混音——军团开黑最怕有人一开口把全频道炸了。",
-      "desc_en": "A two-way voice bridge between KOOK and Mumble, with AI denoise and multi-person frame-aligned mixing — the thing that keeps one open mic from blowing up the whole channel."
+      "desc_synced": "KOOK 与 Mumble 之间的双向实时语音桥接 将 KOOK 语音频道 与 Mumble 服务器 连接起来，实现两个平台的用户互相对话。",
+      "desc_en": "A two-way voice bridge between KOOK and Mumble, with AI denoise and multi-person frame-aligned mixing — the thing that keeps one open mic from blowing up the whole channel.",
+      "desc_en_synced": ""
     },
     {
       "repo": "EVEonline-LLM",
@@ -57,7 +67,9 @@
       "stars": 0,
       "pushed": "2026-11-02",
       "desc": "拿 4 GB 显存从零训 35M 参数的中文模型，验证「小模型 + 护栏」这条路能不能走通。结论：走不通。过程留着，给下一个想试的人。",
+      "desc_synced": "一个失败的实验：4GB 显存从零训 35M EVE 中文模型，验证「小模型+护栏」这条路走不走得通",
       "desc_en": "Trained a 35M-parameter Chinese model from scratch on 4 GB of VRAM to test the “small model + guardrails” path. Conclusion: it does not work. Keeping the process for whoever tries next.",
+      "desc_en_synced": "",
       "status": "失败"
     }
   ],

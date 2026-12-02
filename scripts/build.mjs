@@ -37,6 +37,17 @@ const daysSince = (iso) => Math.floor((Date.now() - Date.parse(iso)) / 86_400_00
 const isActive = (pushed) => daysSince(pushed) <= ACTIVE_DAYS;
 const pad = (n) => String(n).padStart(2, '0');
 
+/* GitHub 上的描述常常是好几段带换行的长文，卡片上只留第一句 */
+const clip = (s, n = 90) => {
+  const t = String(s).replace(/\s+/g, ' ').trim();
+  if (t.length <= n) return t;
+  const head = t.slice(0, n);
+  const stop = head.search(/[。；;]/);
+  if (stop >= 20) return head.slice(0, stop + 1);
+  const comma = head.lastIndexOf('，');
+  return comma >= 40 ? `${head.slice(0, comma)}…` : `${head.trim()}…`;
+};
+
 /* 中文数字，用于「六个仓库」这类标题；超过十就用阿拉伯数字 */
 const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const cn = (n) => (n >= 0 && n <= 10 ? CN[n] : String(n));
@@ -62,7 +73,20 @@ async function fetchRepos(owner, token) {
   return all;
 }
 
+/* GitHub 只给一个描述框，很多仓库是「中文 / English」这么写的，拆成两条 */
+const splitDesc = (s) => {
+  const raw = String(s || '');
+  const parts = raw.split(/\s+\/\s+|\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length >= 2) {
+    const zh = parts.filter((p) => /[\u4e00-\u9fff]/.test(p));
+    const en = parts.filter((p) => !/[\u4e00-\u9fff]/.test(p));
+    if (zh.length && en.length) return [zh.join(' '), en.join(' ')];
+  }
+  return [raw, ''];
+};
+
 async function sync(data) {
+  const followGithub = process.argv.includes('--follow-github');
   const owner = data.owner || 'MC5lan';
   const exclude = new Set(data.exclude || []);
   const allowForks = new Set(data.includeForks || []);
@@ -84,22 +108,38 @@ async function sync(data) {
 
   for (const r of picked) {
     const prev = known.get(r.name) || {};
+    const ghDesc = r.description ?? '';
+    const [ghZh, ghEn] = splitDesc(ghDesc);
+
+    /* 描述跟随 GitHub，除非你手改过：
+       desc === desc_synced 说明现在这份就是上次从 GitHub 抄来的，
+       那就继续跟着仓库描述走；一旦你改了 desc，两者不再相等，就不再被覆盖。 */
+    const zhSynced = followGithub || (prev.desc_synced !== undefined && prev.desc === prev.desc_synced);
+    const desc = prev.desc && !zhSynced ? prev.desc : (ghZh ? clip(ghZh) : (prev.desc || ''));
+
+    const enSynced = followGithub || (prev.desc_en_synced !== undefined && prev.desc_en === prev.desc_en_synced);
+    const descEn = prev.desc_en && !enSynced ? prev.desc_en : (ghEn ? clip(ghEn, 130) : (prev.desc_en || ''));
+
     const entry = {
       repo: r.name,
       year: Number(String(r.pushed_at).slice(0, 4)),
       lang: r.language ?? prev.lang ?? '—',
       stars: r.stargazers_count ?? 0,
       pushed: String(r.pushed_at).slice(0, 10),
-      // 手写的描述优先，没写就用仓库自己的描述
-      desc: prev.desc ?? r.description ?? '',
-      desc_en: prev.desc_en ?? '',
+      desc,
+      desc_synced: clip(ghZh),
+      desc_en: descEn,
+      desc_en_synced: ghEn ? clip(ghEn, 130) : '',
     };
     if (prev.status) entry.status = prev.status;
     if (typeof prev.order === 'number') entry.order = prev.order;
 
     if (!prev.repo) {
       added += 1;
-      console.log(`  + ${r.name}（新仓库，描述取自 GitHub）`);
+      console.log(`  + ${r.name}（新仓库，描述取自 GitHub${ghEn ? '，中英已拆开' : ''}）`);
+    } else if (prev.desc !== desc || prev.desc_en !== descEn) {
+      console.log(`  ~ ${r.name}（仓库描述改了，网站跟着更新）`);
+      changed += 1;
     } else {
       for (const k of ['stars', 'lang', 'pushed', 'year']) {
         if (prev[k] !== entry[k]) changed += 1;
