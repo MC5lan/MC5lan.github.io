@@ -6,6 +6,17 @@
   "includeForks": [],
   "projects": [
     {
+      "repo": "WIN7Harness",
+      "year": 2026,
+      "lang": "Go",
+      "stars": 8,
+      "pushed": "2026-12-07",
+      "desc": "Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。",
+      "desc_synced": "Windows 7 SP1 上运行的本地 AI 编程智能体：静态 Go + 自带 WebView2 Fixed 109…",
+      "desc_en": "A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work.",
+      "desc_en_synced": "Local AI coding agent for Windows 7 SP1."
+    },
+    {
       "repo": "CoursewareForge",
       "year": 2026,
       "lang": "Python",
@@ -15,17 +26,6 @@
       "desc_synced": "把 PowerPoint / 希沃白板课件转成可离线放映的单个 HTML 文件",
       "desc_en": "",
       "desc_en_synced": ""
-    },
-    {
-      "repo": "WIN7Harness",
-      "year": 2026,
-      "lang": "Go",
-      "stars": 8,
-      "pushed": "2026-12-05",
-      "desc": "Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。",
-      "desc_synced": "Windows 7 SP1 上运行的本地 AI 编程智能体：静态 Go + 自带 WebView2 Fixed 109…",
-      "desc_en": "A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work.",
-      "desc_en_synced": "Local AI coding agent for Windows 7 SP1."
     },
     {
       "repo": "HonestBoy-CLI",
@@ -86,7 +86,7 @@
   ],
   "stats": {
     "publicRepos": 8,
-    "lastPush": "2026-12-05",
-    "updatedAt": "2026-12-06"
+    "lastPush": "2026-12-07",
+    "updatedAt": "2026-12-07"
   }
 }
