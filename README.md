@@ -117,7 +117,7 @@ node scripts/check.mjs          # 一致性自检，改动后建议跑
 
 `.github/workflows/sync.yml` 挂了四种触发：
 
-- 每天 UTC 03:17（北京时间 11:17）定时同步
+- 每天 UTC 22:00（北京时间次日 06:00）定时同步
 - 手动触发（Actions → sync-projects → Run workflow）
 - 改了 `scripts/build.mjs` / `data/projects.json` / `data/releases.json` 并推到 `main`
 - 同步完自动跑 `scripts/check.mjs`，自检不过就不提交

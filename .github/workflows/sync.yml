@@ -3,7 +3,7 @@ name: sync-projects
 # 每天拉一次仓库数据与最新发布；也可以手动触发
 on:
   schedule:
-    - cron: '17 3 * * *'      # UTC 03:17 = 北京时间 11:17
+    - cron: '0 22 * * *'      # UTC 22:00 = 北京时间次日 06:00
   workflow_dispatch:
   push:
     branches: [main]
