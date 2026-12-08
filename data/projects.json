@@ -24,7 +24,7 @@
       "pushed": "2026-12-05",
       "desc": "把 PowerPoint / 希沃白板课件转成可离线放映的单个 HTML 文件",
       "desc_synced": "把 PowerPoint / 希沃白板课件转成可离线放映的单个 HTML 文件",
-      "desc_en": "",
+      "desc_en": "Turns PowerPoint and Seewo whiteboard decks into a single offline HTML file",
       "desc_en_synced": ""
     },
     {
@@ -36,17 +36,6 @@
       "desc": "会读写代码、跑构建和测试，但只有 Gate 认可的验证器证据才允许把回合标成 done。说完成了不算，回执说了算。",
       "desc_synced": "一个本地 AI 编程智能体 CLI。它在工作区里读写代码、执行命令、跑构建与测试…",
       "desc_en": "Reads and writes code, runs builds and tests — but only verifier evidence the Gate accepts may mark a turn done. Claiming completion is not completion.",
-      "desc_en_synced": ""
-    },
-    {
-      "repo": "restoria",
-      "year": 2026,
-      "lang": "C#",
-      "stars": 0,
-      "pushed": "2026-11-24",
-      "desc": "装订档案的平面扫描件，离线还原成方向端正的 A4 归档页。原件一个字节不动，只动副本。",
-      "desc_synced": "把一摞装订档案的平面扫描件，离线变成方向端正、干净、标准 A4 的归档页——Windows 7 也能跑。",
-      "desc_en": "Flat scans of bound archives, restored offline into upright A4 pages. The original file is untouched, byte for byte — only the copy changes.",
       "desc_en_synced": ""
     },
     {
@@ -85,8 +74,8 @@
     }
   ],
   "stats": {
-    "publicRepos": 8,
+    "publicRepos": 7,
     "lastPush": "2026-12-07",
-    "updatedAt": "2026-12-07"
+    "updatedAt": "2026-12-08"
   }
 }
