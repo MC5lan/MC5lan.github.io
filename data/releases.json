@@ -5,7 +5,7 @@
   "published": "2026-12-07",
   "page": "https://github.com/MC5lan/WIN7Harness/releases/tag/v3.7.0",
   "checksums": "https://github.com/MC5lan/WIN7Harness/releases/download/v3.7.0/SHA256SUMS.txt",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "targets": [
     {
       "arch": "amd64",
