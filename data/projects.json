@@ -9,7 +9,7 @@
       "repo": "WIN7Harness",
       "year": 2026,
       "lang": "Go",
-      "stars": 16,
+      "stars": 19,
       "pushed": "2026-12-22",
       "desc": "Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。",
       "desc_synced": "Windows 7 SP1 上运行的本地 AI 编程智能体：静态 Go + 自带 WebView2 Fixed 109…",
@@ -21,7 +21,7 @@
       "year": 2026,
       "lang": "Dart",
       "stars": 0,
-      "pushed": "2026-12-21",
+      "pushed": "2026-12-22",
       "desc": "eve-legion",
       "desc_synced": "eve-legion",
       "desc_en": "",
@@ -87,6 +87,6 @@
   "stats": {
     "publicRepos": 8,
     "lastPush": "2026-12-22",
-    "updatedAt": "2026-12-22"
+    "updatedAt": "2026-12-23"
   }
 }

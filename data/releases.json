@@ -1,11 +1,11 @@
 {
   "repo": "WIN7Harness",
-  "tag": "v1.0.0",
-  "version": "1.0.0",
-  "published": "2026-12-16",
-  "page": "https://github.com/MC5lan/WIN7Harness/releases/tag/v1.0.0",
-  "checksums": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/SHA256SUMS.txt",
-  "updatedAt": "2026-12-22",
+  "tag": "v1.1.0",
+  "version": "1.1.0",
+  "published": "2026-12-22",
+  "page": "https://github.com/MC5lan/WIN7Harness/releases/tag/v1.1.0",
+  "checksums": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/SHA256SUMS.txt",
+  "updatedAt": "2026-12-23",
   "targets": [
     {
       "arch": "amd64",
@@ -14,24 +14,24 @@
       "files": [
         {
           "kind": "setup",
-          "name": "WIN7Harness-v1.0.0-amd64-Setup.exe",
-          "size": 161324564,
-          "sha256": "472b96c5afc0e73e5ffa4694f136916b6a41af10af66228c47ad75aa15dbaaa3",
-          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-v1.0.0-amd64-Setup.exe"
+          "name": "WIN7Harness-v1.1.0-amd64-Setup.exe",
+          "size": 137160930,
+          "sha256": "c5c725e41dcb840bc5c50fe066e55a22c2c4b994ea4491ed9a8d38a300f3b351",
+          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/WIN7Harness-v1.1.0-amd64-Setup.exe"
         },
         {
           "kind": "exe",
           "name": "WIN7Harness-amd64.exe",
-          "size": 24952832,
-          "sha256": "9a3dae86d44b007e05ae27f4e9fbaad1eab86bab44d032ebf3b2dc228a4cd0b7",
-          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-amd64.exe"
+          "size": 29279744,
+          "sha256": "6459839af52134c05518daa736175581787489f6ff7f4a77570fa746a9bb1ca6",
+          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/WIN7Harness-amd64.exe"
         },
         {
           "kind": "zip",
-          "name": "WIN7Harness-v1.0.0-amd64-win7.zip",
-          "size": 224749832,
-          "sha256": "28d7ce1e7155041a43f31cfcb16c8bfbeaa85283b1a0002e7939dbf139ba0669",
-          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-v1.0.0-amd64-win7.zip"
+          "name": "WIN7Harness-v1.1.0-amd64-win7.zip",
+          "size": 189216379,
+          "sha256": "c0bbc63c91c890cd074bd688ccce387997fdd9cbf7becd7cf3d963a71102cc1d",
+          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/WIN7Harness-v1.1.0-amd64-win7.zip"
         }
       ]
     },
@@ -42,35 +42,27 @@
       "files": [
         {
           "kind": "setup",
-          "name": "WIN7Harness-v1.0.0-386-Setup.exe",
-          "size": 147309039,
-          "sha256": "dbc5e0ef5e2002f573d5323c94fa33aef36bfc4417363979e4633ff38518095b",
-          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-v1.0.0-386-Setup.exe"
+          "name": "WIN7Harness-v1.1.0-386-Setup.exe",
+          "size": 123877015,
+          "sha256": "ad4c8f011f6af11e911dad33ee1fe78da21704d903b98cfbec4613a5f6f6fa3b",
+          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/WIN7Harness-v1.1.0-386-Setup.exe"
         },
         {
           "kind": "exe",
           "name": "WIN7Harness-386.exe",
-          "size": 23555584,
-          "sha256": "e04e4d72fcea857051a1ea00c9a5f587173aa1e84c1cc8e710b8e94da46ec3f1",
-          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-386.exe"
+          "size": 27157504,
+          "sha256": "5e6cd802807ee23bcadda3f3add7c11cc4e05dab53696a8cb86e350228d92d1c",
+          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/WIN7Harness-386.exe"
         },
         {
           "kind": "zip",
-          "name": "WIN7Harness-v1.0.0-386-win7.zip",
-          "size": 202615658,
-          "sha256": "3dd7c7dd1c5b675e002600ebf1fc1b2e09586ee8848ac81054e5dcaad5dbda5d",
-          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-v1.0.0-386-win7.zip"
+          "name": "WIN7Harness-v1.1.0-386-win7.zip",
+          "size": 168014420,
+          "sha256": "201fc91634b58a0402c1947e14d719c37e9eb4b37c72c5e255fec8a0704819a3",
+          "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.1.0/WIN7Harness-v1.1.0-386-win7.zip"
         }
       ]
     }
   ],
-  "extras": [
-    {
-      "kind": "gitee",
-      "name": "WIN7Harness-Gitee-Downloader.exe",
-      "size": 4846080,
-      "sha256": "57e235943a7975b837b553ffb8a0e922979bffdcb21d7c0c6329fd7903c58a30",
-      "url": "https://github.com/MC5lan/WIN7Harness/releases/download/v1.0.0/WIN7Harness-Gitee-Downloader.exe"
-    }
-  ]
+  "extras": []
 }
