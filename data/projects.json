@@ -7,10 +7,10 @@
   "projects": [
     {
       "repo": "WIN7Harness",
-      "year": 2026,
+      "year": 2027,
       "lang": "Go",
       "stars": 23,
-      "pushed": "2026-12-26",
+      "pushed": "2027-01-01",
       "desc": "Windows 7 SP1 上跑得起来的本地 AI 编程智能体。纯 Go 写的单个 exe，解压双击就能开工。",
       "desc_synced": "Windows 7 SP1 上运行的本地 AI 编程智能体：静态 Go + 自带 WebView2 Fixed 109…",
       "desc_en": "A local AI coding agent that runs on Windows 7 SP1. One Go binary: unzip, double-click, and work.",
@@ -86,7 +86,7 @@
   ],
   "stats": {
     "publicRepos": 8,
-    "lastPush": "2026-12-31",
-    "updatedAt": "2027-01-01"
+    "lastPush": "2027-01-01",
+    "updatedAt": "2027-01-02"
   }
 }
